@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141517">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Бизнес-словарь">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>Бизнес-словарь</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный, сосредоточенный, как личная записная книжка аналитика
+   IDEA: рабочий инструмент на графитовом столе, еловый зелёный — только там, где действие или результат
+   PICTURE: кольцо прогресса на главной; карточки упражнений в тренировке; живой справочник
+   COLOUR and TYPE: нейтральный тёмно-серый фон, еловый зелёный акцент на кнопках и цифрах, бледное золото для «изучаю»; Onest
+   LAYOUT: боковая навигация слева, рабочая область справа; на узких экранах навигация сверху */
+:root{color-scheme:dark;--bg:light-dark(#f3f4f5,#141517);--sf:light-dark(#ffffff,#1b1c1f);--sf2:light-dark(#eceef0,#24262a);--ln:light-dark(#dcdfe3,#2e3035);--ink:light-dark(#17181a,#e8e9eb);--mu:light-dark(#62666d,#9a9ea5);--ac:light-dark(#1f7a52,#3fae7f);--acd:light-dark(#e1f1e9,#1d2b25);--gold:light-dark(#8f7315,#cdb46a);--goldd:light-dark(#f4ecd3,#2d2a20);--new:light-dark(#c3c7cc,#3a3d43);--bad:light-dark(#c2452f,#e5735f);--badd:light-dark(#fbe6e1,#33211e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.muted{color:var(--mu)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{background:var(--sf);border-right:1px solid var(--ln);padding:max(28px,env(safe-area-inset-top)) 18px 28px max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:0 10px 22px}
+.brand svg{flex:none}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;text-align:left;font-weight:500;color:var(--mu);transition:background .2s,color .2s}
+.nav:hover{background:var(--sf2);color:var(--ink)}
+.nav[aria-current=page]{background:var(--sf2);color:var(--ink);box-shadow:inset 3px 0 0 var(--ac)}
+.nav[aria-current=page] svg{color:var(--ac)}
+.nav svg{flex:none}
+.side .foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.sync{padding:0 10px;color:var(--mu)}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--ln);background:var(--sf2);font-weight:600;transition:transform .15s,background .2s}
+.btn:hover{border-color:var(--mu)}.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:light-dark(#fff,#06120d)}
+.btn.pri:hover{filter:brightness(1.08)}
+main{padding:clamp(24px,4vw,48px) clamp(16px,4vw,56px) max(clamp(24px,4vw,48px),env(safe-area-inset-bottom));max-width:1240px;width:100%}
+.view{animation:rise .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{position:sticky;z-index:5;height:auto;flex-direction:row;align-items:center;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));border-right:0;border-bottom:1px solid var(--ln)}.brand{padding:0 8px 0 4px}.brand span{display:none}.side .foot{display:none}.nav{flex:1;justify-content:center;padding:0 8px}.nav span{display:none}}
+</style>
+<div class="app">
+<aside class="side">
+  <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 L22 13 H18 L24 21 H4 L10 13 H6 Z" fill="var(--ac)"/><rect x="12.5" y="21" width="3" height="5" rx="1" fill="var(--gold)"/></svg><span>Бизнес-словарь</span></div>
+  <button class="nav" data-go="home"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 2.5a7.5 7.5 0 0 1 7.5 7.5H10Z" fill="currentColor"/></svg><span>Главная</span></button>
+  <button class="nav" data-go="dict"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 3h9a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3Z"/><path d="M4 14a3 3 0 0 1 3-3h9"/></svg><span>Справочник</span></button>
+  <button class="nav" data-go="train"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="11" height="13" rx="2"/><path d="M7 2h8a2 2 0 0 1 2 2v10"/><path d="m6 11 2 2 4-4"/></svg><span>Тренировка</span></button>
+  <button class="nav" data-go="vis"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17h14"/><path d="M5 14V9M9 14V5M13 14v-3M17 14V7"/></svg><span>Наглядно</span></button>
+  <button class="nav" data-go="cases"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="6" width="15" height="11" rx="2"/><path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h3A1.5 1.5 0 0 1 13 4.5V6"/><path d="M2.5 11h15"/></svg><span>Кейсы</span></button>
+  <div class="foot"><div class="sync" id="sync">Прогресс сохраняется…</div></div>
+</aside>
+<main id="main"></main>
+</div>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.top h1{font-size:clamp(30px,4vw,44px);font-weight:800}
+.top p{margin:8px 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-bottom:20px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:24px}
+.ringwrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.ring{width:190px;height:190px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+.ring .arc{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:44px;font-weight:800;line-height:1}
+.legend{display:grid;gap:12px;flex:1;min-width:180px}
+.lg{display:flex;align-items:center;gap:10px}.lg i{width:12px;height:12px;border-radius:4px;flex:none}.lg b{margin-left:auto;font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--sf2);border-radius:16px;padding:16px}
+.stat b{display:block;font-size:32px;font-weight:800;line-height:1.1}
+.stat span{font-size:13px;color:var(--mu)}
+.goal{height:8px;border-radius:8px;background:var(--bg);overflow:hidden;margin-top:10px}
+.goal i{display:block;height:100%;background:var(--gold);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.card h2{font-size:20px;font-weight:600;margin-bottom:16px}
+.topic{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--ln);cursor:pointer;background:none;border-inline:0;border-top:0;text-align:left;width:100%}
+.topic:last-child{border-bottom:0}
+.topic:hover .tn{color:var(--ac)}
+.tn{font-weight:500;transition:color .2s}.tc{font-size:14px;color:var(--mu);white-space:nowrap}
+.bar{grid-column:1/-1;height:10px;border-radius:10px;background:var(--sf2);display:flex;overflow:hidden}
+.bar i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.next{display:grid;gap:10px}
+.ni{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--sf2)}
+.ni b{font-weight:600}.ni p{margin:0;font-size:14px;color:var(--mu);grid-column:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ni .seg{grid-row:1/3;grid-column:2}
+.empty{padding:20px;text-align:center;color:var(--mu)}
+.bk{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}@media(max-width:700px){.bk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ni{grid-template-columns:minmax(0,1fr)}.ni .seg{grid-row:auto;grid-column:1;justify-self:start;margin-top:6px}.ring{width:150px;height:150px}.ring b{font-size:34px}.stat b{font-size:24px}.card{padding:18px}}
+</style>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;min-height:48px;padding:0 16px 0 44px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);font-size:16px}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:none;font-size:14px;color:var(--mu);transition:all .2s}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--sf2);border-color:var(--ac);color:var(--ac)}
+.count{font-size:14px;color:var(--mu);margin:6px 0 18px}
+.sec-h{font-size:22px;font-weight:600;margin:28px 0 12px;display:flex;align-items:baseline;gap:10px}
+.sec-h span{font-size:14px;font-weight:400;color:var(--mu)}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.term{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s}
+.term{position:relative;overflow:hidden}
+.term::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:transparent;transition:background .3s}
+.term[data-s="2"]::before{background:var(--ac)}
+.term[data-s="1"]::before{background:var(--gold)}
+.term h3{font-size:19px;font-weight:600}
+.term .en{font-size:14px;color:var(--mu)}
+.term p{margin:0;font-size:15px}
+.fx{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--sf2);color:var(--ink)}
+.fx::before{content:"Формула: ";color:var(--mu)}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
+.mine{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--goldd);color:var(--gold);font-weight:600}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:3px}
+.seg button{min-height:36px;padding:0 12px;border:0;border-radius:9px;background:none;font-size:13px;font-weight:500;color:var(--mu);transition:background .2s,color .2s}
+.seg button[aria-pressed=true][data-v="0"]{background:var(--sf2);color:var(--ink)}
+.seg button[aria-pressed=true][data-v="1"]{background:var(--goldd);color:var(--gold)}
+.seg button[aria-pressed=true][data-v="2"]{background:var(--acd);color:var(--ac)}
+.lnk{border:0;background:none;color:var(--mu);font-size:13px;min-height:36px;padding:0 6px;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:var(--ink)}.lnk.warn{color:#d9785f}
+.pop{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.02)}}
+</style>
+
+<style>
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start}
+.smart{display:flex;flex-direction:column;gap:14px;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:28px;transition:border-color .2s,transform .2s}
+.smart:hover{border-color:var(--ac);transform:translateY(-2px)}
+.smart h2{font-size:28px;font-weight:800}
+.smart .go{align-self:flex-start;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--ac);color:light-dark(#fff,#0b130f);font-weight:600;margin-top:6px}
+.nums{display:flex;gap:24px;flex-wrap:wrap}.nums b{display:block;font-size:34px;font-weight:800;line-height:1;color:var(--ac)}.nums span{font-size:13px;color:var(--mu)}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.mode{text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;display:grid;gap:4px;transition:border-color .2s}
+.mode:hover{border-color:var(--mu)}.mode b{font-weight:600}.mode span{font-size:13px;color:var(--mu);line-height:1.4}
+.mode[disabled]{opacity:.45;cursor:not-allowed}
+.scope{margin:22px 0 0}.scope h2{font-size:16px;font-weight:500;color:var(--mu);margin-bottom:10px}
+.qhead{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.qbar{flex:1;height:8px;background:var(--sf2);border-radius:8px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--ac);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.qn{font-size:14px;color:var(--mu);white-space:nowrap}
+.qbox{max-width:760px;margin:0 auto}
+.qcard{background:var(--sf);border:1px solid var(--ln);border-radius:24px;padding:clamp(20px,4vw,36px);animation:rise .35s cubic-bezier(.2,.7,.2,1)}
+.qk{font-size:13px;color:var(--ac);font-weight:600;margin-bottom:10px}
+.qt{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.1}
+.qd{font-size:18px;line-height:1.5}
+.qs{color:var(--mu);margin-top:6px}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opt{text-align:left;min-height:54px;padding:12px 16px;border-radius:14px;border:1px solid var(--ln);background:var(--sf2);display:flex;gap:12px;align-items:flex-start;line-height:1.45;transition:border-color .2s,background .2s}
+.opt:hover:not([disabled]){border-color:var(--mu)}
+.opt kbd{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font:600 12px Onest,sans-serif;background:var(--bg);color:var(--mu)}
+.opt.ok{border-color:var(--ac);background:var(--acd)}.opt.ok kbd{background:var(--ac);color:var(--bg)}
+.opt.no{border-color:var(--bad);background:var(--badd)}.opt.no kbd{background:var(--bad);color:var(--bg)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:18px;padding:14px 16px;border-radius:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;animation:rise .25s}
+.fb.ok{background:var(--acd)}.fb.no{background:var(--badd)}
+.fb b{display:block}.fb.ok b{color:var(--ac)}.fb.no b{color:var(--bad)}
+.fb p{margin:2px 0 0;font-size:14px}
+.flip{perspective:1200px;margin-top:6px}
+.fin{position:relative;min-height:260px;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.on .fin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--sf);border:1px solid var(--ln);border-radius:24px;padding:32px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.face.back{transform:rotateY(180deg)}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.row2 .btn{flex:1}
+.btn.okb{border-color:var(--ac);color:var(--ac)}.btn.nob{border-color:var(--bad);color:var(--bad)}
+.tin{width:100%;min-height:54px;margin-top:22px;padding:0 18px;border-radius:14px;border:1px solid var(--ln);background:var(--bg);font-size:18px;color:var(--ink)}
+.tin.ok{border-color:var(--ac)}.tin.no{border-color:var(--bad)}
+.built{min-height:64px;margin-top:22px;padding:10px;border-radius:14px;border:1px dashed var(--ln);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.built.ok{border:1px solid var(--ac)}.built.no{border:1px solid var(--bad)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tok{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);background:var(--sf2);font-weight:500;transition:transform .15s}
+.tok:active{transform:scale(.95)}.tok[disabled]{opacity:.25}
+.built .tok{background:var(--bg)}
+.mgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;margin-top:20px}
+.mcol{display:grid;gap:10px;align-content:start}
+.mi{text-align:left;min-height:52px;padding:10px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--sf2);font-size:14px;line-height:1.4;transition:all .2s}
+.mi.l{font-weight:600;font-size:16px}
+.mi.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.mi.done{opacity:.35;border-color:var(--ac);pointer-events:none}
+.mi.shake{border-color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.score b{font-size:64px;font-weight:800;line-height:1;color:var(--ac)}
+.miss{display:grid;gap:10px;margin-top:18px}
+.miss div{padding:12px 14px;border-radius:12px;background:var(--sf2)}.miss b{display:block}.miss span{font-size:14px;color:var(--mu)}
+.due{color:var(--ac)}
+@media(max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mgrid{grid-template-columns:minmax(0,1fr)}.face{padding:22px}}
+</style>
+<style>
+.vtabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.vtabs .chip{flex:none}
+.vcard{padding:clamp(18px,3vw,30px)}
+.vhead p{margin:6px 0 0}
+.vgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;margin-top:22px}
+.vin{display:grid;gap:16px;align-content:start}
+.sl{display:grid;gap:6px}
+.sl div{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.sl div span{color:var(--mu)}.sl output{font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;height:28px;accent-color:var(--ac);margin:0}
+.vstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));gap:10px;margin-bottom:16px}
+.vs{background:var(--sf2);border-radius:14px;padding:12px 14px}
+.vs b{display:block;font-size:clamp(18px,2vw,24px);font-weight:800;line-height:1.15}
+.vs span{font-size:13px;color:var(--mu)}
+.vs.hl b{color:var(--ac)}.vs.bad b{color:var(--bad)}
+.vfig{position:relative;height:320px}.vfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.vfig svg text{font:12px Onest,sans-serif;fill:var(--mu)}
+.vfig svg .vl{fill:var(--ink);font-weight:600}
+.vnote{margin:14px 0 0;font-size:14px;color:var(--mu)}
+.vterms{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--ln);font-size:14px;color:var(--mu)}
+.fun{display:grid;gap:8px;height:auto}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:center}
+.fb2{margin:0 auto;height:52px;border-radius:12px;background:var(--sf2);display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;transition:width .4s cubic-bezier(.2,.7,.2,1);min-width:150px;padding:0 10px;white-space:nowrap}
+.fb2 b{font-size:16px}
+.fr:last-child .fb2{background:var(--acd)}.fr:last-child .fb2 b{color:var(--ac)}
+.fc{font-size:13px;color:var(--mu);text-align:right}
+.dil{display:grid;gap:14px}
+.dr{display:grid;gap:6px}.dr div:first-child{display:flex;justify-content:space-between;font-size:14px}
+.dbar{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--sf2)}
+.dbar i{display:block;height:100%;transition:width .4s;border-right:2px solid var(--sf)}
+.dleg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mu)}.dleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+@media(max-width:860px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.vfig{height:260px}.fr{grid-template-columns:minmax(0,1fr) 64px}}
+</style>
+<style>
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.ccard{text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+.ccard:hover{border-color:var(--ac);transform:translateY(-2px)}
+.ccard h2{font-size:22px;font-weight:700}.ccard p{margin:0;color:var(--mu);font-size:15px}
+.cmeta{display:flex;gap:8px;flex-wrap:wrap}.cmeta span{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--sf2);color:var(--mu)}
+.ctop{font-size:13px}
+.cres{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:10px;border-top:1px solid var(--ln)}
+.cres b{color:var(--ac)}.go2{margin-left:auto;font-weight:600;color:var(--ac);font-size:14px}
+.cwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+.cdata{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.dt{margin-top:14px}.dt table{width:100%;border-collapse:collapse;font-size:15px}
+.dt td,.dt th{padding:9px 0;border-bottom:1px solid var(--ln);vertical-align:top}
+.dt th{font-size:13px;font-weight:500;color:var(--mu);text-align:right;padding-left:14px;white-space:nowrap}.dt th:first-child{text-align:left;padding-left:0}
+.dt td.n{text-align:right;font-weight:600;white-space:nowrap;padding-left:14px;font-variant-numeric:tabular-nums}
+.dt tr:last-child td{border-bottom:0}
+.chan{padding:12px 0;border-bottom:1px solid var(--ln)}.chan:last-child{border-bottom:0}.chan>b{display:block;margin-bottom:8px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.cg div{background:var(--sf2);border-radius:10px;padding:8px 10px}.cg span{display:block;font-size:12px;color:var(--mu)}.cg strong{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:980px){.cwrap{grid-template-columns:minmax(0,1fr)}.cdata{position:static;max-height:none}}
+</style>
+<style>
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.55);display:grid;place-items:center;padding:16px;z-index:20;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.dlg{background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:26px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;gap:14px;animation:rise .3s}
+.dlg h2{font-size:24px}
+.dlg label{display:grid;gap:6px;font-size:14px;color:var(--mu)}
+.dlg input,.dlg select,.dlg textarea{min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);font-size:16px;color:var(--ink)}
+.dlg textarea{min-height:96px;resize:vertical}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.err{color:#d9785f;font-size:14px;min-height:1em}
+</style>
+<div id="modal"></div>
+
+<script>
+{
+const SECTIONS=[
+ {id:'fin',name:'Финансы',sub:'деньги компании'},
+ {id:'unit',name:'Юнит-экономика',sub:'клиенты и их ценность'},
+ {id:'saas',name:'Подписки и SaaS',sub:'регулярная выручка'},
+ {id:'mkt',name:'Маркетинг и продажи',sub:'воронка и реклама'},
+ {id:'start',name:'Стартапы и инвестиции',sub:'от идеи до выхода'},
+ {id:'strat',name:'Стратегия и управление',sub:'рынок, цели, планы'}];
+const RAW={
+fin:`Выручка|Revenue|Все деньги от продаж за период, до вычета расходов|Цена × количество проданного
+Оборот|Turnover|Объём денег или товаров, прошедших через бизнес за период; часто используют как синоним выручки|Сумма всех продаж за период
+Себестоимость|COGS|Прямые затраты на производство или закупку проданного товара|Сырьё + производство + закупка
+Валовая прибыль|Gross Profit|Что остаётся от выручки после себестоимости|Выручка − COGS
+Операционные расходы|OPEX|Текущие расходы на работу бизнеса: зарплаты, аренда, маркетинг|
+Капитальные затраты|CAPEX|Вложения в долгосрочные активы: оборудование, здания, разработку|
+Операционная прибыль|EBIT|Прибыль от основной деятельности до процентов и налогов|Валовая прибыль − OPEX
+EBITDA|Прибыль до процентов, налогов и амортизации|Показывает «чистую» доходность самого бизнеса, без влияния долгов, налогов и износа|EBIT + амортизация
+Чистая прибыль|Net Profit|Что остаётся после всех расходов, процентов и налогов|Выручка − все расходы
+Маржа|Margin|Доля прибыли в выручке, в процентах|Прибыль ÷ выручка × 100%
+Наценка|Markup|На сколько цена выше себестоимости|(Цена − себестоимость) ÷ себестоимость × 100%
+Точка безубыточности|Break-even|Объём продаж, при котором доходы равны расходам|Пост. расходы ÷ (цена − перем. расходы на единицу)
+Постоянные расходы|Fixed costs|Не зависят от объёма продаж: аренда, оклады|
+Переменные расходы|Variable costs|Растут вместе с продажами: сырьё, комиссии, доставка|
+Денежный поток|Cash Flow|Движение денег: сколько реально пришло и ушло|Поступления − выплаты
+Дебиторская задолженность|Accounts Receivable|Деньги, которые компании должны клиенты|
+Кредиторская задолженность|Accounts Payable|Деньги, которые компания должна поставщикам|
+P&L|ОПиУ, отчёт о прибылях и убытках|Отчёт: выручка, расходы и прибыль за период|
+Баланс|Balance Sheet|Отчёт об активах, обязательствах и капитале на дату|Активы = обязательства + капитал
+Средний чек|AOV, Average Order Value|Средняя сумма одной покупки|Выручка ÷ число заказов`,
+unit:`Юнит-экономика|Unit Economics|Доходность бизнеса в расчёте на одну единицу: клиента, заказ или товар|Доход с юнита − затраты на юнит
+LTV|Lifetime Value, CLV|Сколько денег клиент приносит за всё время, пока пользуется продуктом|ARPU × срок жизни клиента (или ARPU ÷ Churn)
+CAC|Customer Acquisition Cost|Сколько стоит привлечь одного платящего клиента|Маркетинг и продажи ÷ число новых клиентов
+LTV/CAC|Соотношение ценности и цены клиента|Окупается ли привлечение клиентов; норма — от 3|LTV ÷ CAC
+Срок окупаемости CAC|Payback Period|За сколько месяцев клиент «отбивает» затраты на своё привлечение|CAC ÷ ежемесячная маржа с клиента
+ARPU|Average Revenue Per User|Средняя выручка на одного пользователя|Выручка ÷ все пользователи
+ARPPU|Average Revenue Per Paying User|Средняя выручка на одного платящего пользователя|Выручка ÷ платящие пользователи
+Churn Rate|Отток|Доля клиентов, которые ушли за период|Ушедшие ÷ клиенты на начало периода × 100%
+Retention Rate|Удержание|Доля клиентов, которые остались|(Клиенты на конец − новые) ÷ клиенты на начало × 100%
+Когорта|Cohort|Группа клиентов, пришедших в один период; по ней смотрят удержание и LTV|
+Конверсия в оплату|Paying Share|Доля пользователей, которые стали платить|Платящие ÷ все пользователи × 100%
+DAU / WAU / MAU|Daily / Weekly / Monthly Active Users|Число активных пользователей за день, неделю, месяц|Уникальные активные за период
+Stickiness|Липкость|Как часто люди возвращаются в продукт|DAU ÷ MAU × 100%
+NPS|Net Promoter Score|Готовность клиентов рекомендовать продукт, от −100 до 100|% промоутеров (9–10) − % критиков (0–6)
+CSAT|Customer Satisfaction|Удовлетворённость клиентов конкретным опытом|Доля довольных ответов в опросе
+Upsell|Допродажа дороже|Продажа клиенту более дорогой версии продукта|
+Cross-sell|Перекрёстная продажа|Продажа клиенту дополнительного продукта|`,
+saas:`SaaS|Software as a Service|Программа по подписке, которой пользуются через интернет|
+MRR|Monthly Recurring Revenue|Регулярная выручка от подписок за месяц|Сумма ежемесячных платежей подписчиков
+ARR|Annual Recurring Revenue|Регулярная выручка в пересчёте на год|MRR × 12
+New MRR / Expansion MRR|Новая и растущая выручка|Прирост MRR от новых клиентов и от апгрейдов текущих|
+Churned MRR|Потерянная выручка|MRR, потерянный из-за ушедших клиентов и даунгрейдов|
+NRR|Net Revenue Retention, NDR|Сколько выручки сохранилось с клиентов за год с учётом апгрейдов и оттока; выше 100% — отлично|(MRR на начало + расширение − отток) ÷ MRR на начало × 100%
+GRR|Gross Revenue Retention|То же, но без апгрейдов; не может быть выше 100%|(MRR на начало − отток) ÷ MRR на начало × 100%
+ACV|Annual Contract Value|Средняя годовая стоимость одного контракта|
+Freemium|Free + Premium|Базовая версия бесплатна, расширенная — платная|
+Trial|Пробный период|Бесплатный пробный доступ к продукту на ограниченное время|
+Rule of 40|Правило 40|Ориентир для SaaS: рост выручки и маржа прибыли вместе дают от 40%|Темп роста + маржа EBITDA ≥ 40%`,
+mkt:`Воронка продаж|Sales Funnel|Путь клиента по этапам: увидел → заинтересовался → оставил заявку → купил|
+Лид|Lead|Потенциальный клиент, оставивший контакты или проявивший интерес|
+MQL / SQL|Marketing / Sales Qualified Lead|Лид, одобренный маркетингом / лид, готовый к разговору с продавцом|
+Охват|Reach|Сколько уникальных людей увидели рекламу|
+Показы|Impressions|Сколько раз реклама была показана|
+CTR|Click-Through Rate|Доля кликнувших от увидевших рекламу|Клики ÷ показы × 100%
+CR|Conversion Rate|Доля людей, совершивших целевое действие|Целевые действия ÷ посетители × 100%
+CPM|Cost Per Mille|Стоимость 1000 показов рекламы|Расход ÷ показы × 1000
+CPC|Cost Per Click|Стоимость одного клика|Расход ÷ клики
+CPL|Cost Per Lead|Стоимость одной заявки|Расход ÷ лиды
+CPA|Cost Per Action|Стоимость одного целевого действия: покупки, регистрации|Расход ÷ целевые действия
+ROI|Return on Investment|Окупаемость любых вложений|(Доход − вложения) ÷ вложения × 100%
+ROMI|Return on Marketing Investment|Окупаемость именно маркетинговых расходов|(Доход от маркетинга − расход) ÷ расход × 100%
+ROAS|Return on Ad Spend|Сколько выручки принёс каждый рубль рекламы|Выручка с рекламы ÷ расход на рекламу
+ЦА|Целевая аудитория|Люди, которым продукт нужнее всего и которые готовы за него платить|
+ICP|Ideal Customer Profile|Описание идеального клиента-компании, чаще в B2B|
+Персона|Buyer Persona|Собирательный образ типичного покупателя|
+УТП|USP, уникальное торговое предложение|Чем продукт отличается от конкурентов|
+Позиционирование|Positioning|Место, которое бренд занимает в голове клиента по сравнению с конкурентами|
+Performance-маркетинг|Performance Marketing|Реклама, нацеленная на измеримый результат: заявки, продажи|
+Бренд-маркетинг|Brand Marketing|Работа на узнаваемость и отношение к бренду в долгую|
+SEO / SEM|Search Engine Optimization / Marketing|Продвижение в поиске бесплатно (оптимизация сайта) / платно (контекстная реклама)|
+Атрибуция|Attribution|Правило, какому рекламному каналу засчитать продажу|
+A/B-тест|Сплит-тест|Сравнение двух вариантов страницы, письма или цены на разных группах людей|
+Лендинг|Landing Page|Одностраничный сайт под одно предложение|
+GTM|Go-to-Market|План вывода продукта на рынок: кому, как и по какой цене продавать|`,
+start:`MVP|Minimum Viable Product|Минимальная версия продукта, чтобы быстро проверить спрос|
+PMF|Product-Market Fit|Момент, когда продукт явно нужен рынку: клиенты сами приходят и остаются|
+Пивот|Pivot|Резкая смена направления бизнеса или продукта|
+Бутстрэппинг|Bootstrapping|Развитие на свои деньги и выручку, без инвесторов|
+Burn Rate|Скорость сжигания денег|Сколько денег компания тратит в месяц|Расходы − поступления за месяц
+Runway|Взлётная полоса|Сколько месяцев компания проживёт на текущие деньги|Деньги на счету ÷ burn rate
+Pre-seed / Seed|Посевные раунды|Самые ранние раунды: деньги на идею и первый продукт|
+Раунды A, B, C|Series A, B, C|Последующие раунды для роста и масштабирования|
+Бизнес-ангел|Angel Investor|Частный инвестор, вкладывающий свои деньги на ранней стадии|
+Венчурный фонд|VC, Venture Capital|Фонд, инвестирующий в рискованные быстрорастущие компании|
+Pre-money / Post-money|Оценка до и после инвестиций|Стоимость компании до и после получения инвестиций|Post-money = Pre-money + инвестиции
+Доля|Equity|Процент компании, принадлежащий владельцу|Инвестиции ÷ Post-money
+Размытие|Dilution|Уменьшение доли старых владельцев при выпуске новых акций|
+Cap Table|Таблица капитализации|Кому и сколько принадлежит в компании|
+Опционы|ESOP|Право сотрудника купить долю компании по фиксированной цене|
+Вестинг|Vesting|Постепенное получение доли со временем, например за 4 года|
+Term Sheet|Термшит|Краткий документ с ключевыми условиями сделки с инвестором|
+Due Diligence|Комплексная проверка|Проверка компании инвестором перед сделкой|
+Питч-дек|Pitch Deck|Короткая презентация стартапа для инвесторов|
+Акселератор / Инкубатор|Accelerator / Incubator|Программа, которая помогает стартапам расти: менторы, деньги, связи|
+Единорог|Unicorn|Частный стартап с оценкой от 1 млрд долларов|
+Exit|Выход|Продажа доли инвесторами: через IPO или покупку компании|
+IPO|Initial Public Offering|Первичное размещение акций на бирже|
+M&A|Mergers and Acquisitions|Слияния и поглощения компаний|
+Масштабирование|Scaling|Рост бизнеса, при котором выручка растёт быстрее затрат|
+Traction|Тракшн|Доказанный рост: пользователи, выручка, клиенты|`,
+strat:`B2B / B2C / B2B2C / D2C|Модели продаж|Кому продаёт бизнес: компаниям / людям / людям через партнёра / напрямую покупателю без посредников|
+TAM / SAM / SOM|Объём рынка|Весь возможный рынок / доступный вам / реально достижимый|TAM ⊃ SAM ⊃ SOM
+Бизнес-модель|Business Model|Как компания зарабатывает: на чём, с кого и сколько|
+Монетизация|Monetization|Способ превращать пользователей или продукт в деньги|
+Ценностное предложение|Value Proposition|Какую проблему клиента решает продукт и почему он лучше альтернатив|
+Конкурентное преимущество|Competitive Advantage|То, что сложно скопировать: технологии, бренд, цена, сеть|
+Сетевой эффект|Network Effect|Продукт становится ценнее с ростом числа пользователей, как мессенджеры|
+Маркетплейс|Marketplace|Площадка, сводящая продавцов и покупателей|
+GMV|Gross Merchandise Value|Общая сумма сделок на маркетплейсе, а не выручка самой площадки|
+Take Rate|Комиссия площадки|Доля от GMV, которую забирает площадка|Выручка площадки ÷ GMV × 100%
+KPI|Key Performance Indicators|Ключевые показатели, по которым оценивают работу|
+OKR|Objectives and Key Results|Метод целеполагания: цель плюс измеримые результаты|Цель «выйти на рынок» → KR: 1000 клиентов
+North Star Metric|Метрика Полярной звезды|Одна главная метрика, отражающая ценность продукта для клиентов|
+SWOT-анализ|SWOT Analysis|Разбор сильных и слабых сторон, возможностей и угроз|
+Бенчмарк|Benchmark|Ориентир для сравнения: показатели лидеров или средние по рынку|
+Масштабируемость|Scalability|Способность расти без пропорционального роста затрат|
+Стейкхолдер|Stakeholder|Любой, кого касается бизнес: владельцы, сотрудники, клиенты, партнёры|
+Дедлайн|Deadline|Крайний срок выполнения задачи|
+Аутсорсинг|Outsourcing|Передача задач внешним подрядчикам|
+Скоуп|Scope|Границы задачи или проекта: что входит, а что нет|
+Роудмап|Roadmap|План развития продукта по этапам и срокам|
+Бюджет / Форкаст|Budget / Forecast|План доходов и расходов / прогноз на основе текущих данных|
+Ликвидность|Liquidity|Насколько быстро активы можно превратить в деньги|
+Дивиденды|Dividends|Часть прибыли, которую выплачивают владельцам|`};
+const BASE=[];
+for(const s of SECTIONS)RAW[s.id].split('\n').forEach(l=>{const[t,en,d,f]=l.split('|');BASE.push({id:s.id+':'+t,sec:s.id,term:t,en,def:d,f:f||''})});
+
+const K='bizdict.v1.',GOAL=10,ST=['Новый','Изучаю','Знаю'];
+const ls={get(k,d){try{const v=localStorage.getItem(K+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}};
+let st=ls.get('state',{status:{},days:{}}),custom=ls.get('custom',[]);
+let ui={view:'home',q:'',sec:'all',flt:-1,edit:null,del:null,pop:null};
+let progRef=null,termsCol=null,ready=false,dirty=false,saveT=null,chain=Promise.resolve();
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const all=()=>BASE.concat(custom);
+const gs=id=>st.status[id]?.s||0;
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m==1&&h!=11?a:m>=2&&m<=4&&(h<10||h>=20)?b:c};
+const secName=id=>SECTIONS.find(s=>s.id==id)?.name||'Мои термины';
+
+const INT=[0,0,1,2,4,7,14,30];
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return today(d)};
+const lvlOf=id=>{const r=st.status[id];return r?(r.lvl??(r.s==2?5:r.s==1?1:0)):0};
+const isDue=id=>{const r=st.status[id];return !!r&&r.s>0&&(r.next||r.t||today())<=today()};
+function bump(){const d=today();st.days[d]=(st.days[d]||0)+1;dirty=true;save()}
+function setS(id,s){
+  if(gs(id)===s)return;
+  const l=lvlOf(id),lvl=s==2?Math.max(l,5):s==1?Math.min(Math.max(l,1),4):0;
+  st.status[id]={...(st.status[id]||{}),s,t:today(),lvl,next:s==2?addDays(14):today()};
+  ui.pop=id;bump();render();
+}
+function apply(id,ok,kind){
+  const r=st.status[id]||{s:0};let lvl=lvlOf(id);
+  if(ok)lvl=Math.min(7,lvl+1);else lvl=kind==='card'?0:Math.max(1,lvl-2);
+  const s=lvl>=5?2:1;
+  st.status[id]={s,t:s!==r.s?today():(r.t||today()),lvl,next:ok?addDays(INT[lvl]):today(),ok:(r.ok||0)+(ok?1:0),bad:(r.bad||0)+(ok?0:1)};
+  bump();
+}
+function save(){
+  ls.set('state',st);clearTimeout(saveT);
+  saveT=setTimeout(()=>{if(!progRef||!ready)return;const data={status:st.status,days:st.days,cases:st.cases||{},updated:Date.now()};
+    chain=chain.then(()=>progRef.set(data)).then(()=>{dirty=false;syncMsg('Прогресс сохранён')}).catch(()=>syncMsg('Не удалось сохранить, повторю при следующем изменении'))},700);
+}
+function syncMsg(t){const e=$('#sync');if(e)e.textContent=t}
+function streak(){let n=0,d=new Date();if(!st.days[today(d)])d.setDate(d.getDate()-1);while(st.days[today(d)]){n++;d.setDate(d.getDate()-1)}return n}
+
+function seg(id){const s=gs(id);return `<div class="seg" role="group" aria-label="Статус">${ST.map((l,i)=>`<button data-set="${esc(id)}" data-v="${i}" aria-pressed="${s===i}">${l}</button>`).join('')}</div>`}
+
+function home(){
+  const T=all(),n=T.length,c=[0,0,0];T.forEach(t=>c[gs(t.id)]++);
+  const pct=n?Math.round(c[2]/n*100):0,R=52,L=2*Math.PI*R;
+  const tk=T.filter(t=>st.status[t.id]?.s===2&&st.status[t.id].t===today()).length;
+  const sk=streak(),dueN=T.filter(t=>isDue(t.id)).length;
+  const secs=SECTIONS.concat(custom.length?[{id:'my',name:'Мои термины'}]:[]);
+  const topics=secs.map(s=>{const ts=T.filter(t=>t.sec===s.id);const k=ts.filter(t=>gs(t.id)==2).length,l=ts.filter(t=>gs(t.id)==1).length;
+    return `<button class="topic" data-topic="${s.id}"><span class="tn">${esc(s.name)}</span><span class="tc">${k} из ${ts.length}</span><span class="bar"><i data-w="${ts.length?k/ts.length*100:0}" style="background:var(--ac)"></i><i data-w="${ts.length?l/ts.length*100:0}" style="background:var(--gold)"></i></span></button>`}).join('');
+  const next=T.filter(t=>gs(t.id)==1).concat(T.filter(t=>gs(t.id)==0)).slice(0,6);
+  return `<div class="view">
+  <div class="top"><div><h1>${c[2]?`Выучено ${c[2]} ${plural(c[2],'термин','термина','терминов')}`:'Начнём учить'}</h1><p class="muted">${c[2]?`Из ${n} в словаре. Тренируйся или отмечай термины в справочнике — прогресс посчитается сам.`:`В словаре ${n} ${plural(n,'термин','термина','терминов')}. Открой справочник и отметь, что уже знаешь.`}</p></div><button class="btn pri" data-go="dict">Открыть справочник</button></div>
+  <div class="hero">
+    <div class="card ringwrap">
+      <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" stroke="var(--sf2)"/><circle class="arc" cx="60" cy="60" r="${R}" stroke="var(--gold)" stroke-dasharray="${L}" stroke-dashoffset="${L}" data-off="${L*(1-(c[1]+c[2])/n)}"/><circle class="arc" cx="60" cy="60" r="${R}" stroke="var(--ac)" stroke-dasharray="${L}" stroke-dashoffset="${L}" data-off="${L*(1-c[2]/n)}"/></svg><div class="c"><b>${pct}%</b><span class="muted">выучено</span></div></div>
+      <div class="legend">
+        <div class="lg"><i style="background:var(--ac)"></i>Знаю<b>${c[2]}</b></div>
+        <div class="lg"><i style="background:var(--gold)"></i>Изучаю<b>${c[1]}</b></div>
+        <div class="lg"><i style="background:var(--new)"></i>Новые<b>${c[0]}</b></div>
+      </div>
+    </div>
+    <div class="card"><h2>Сегодня</h2><div class="stats">
+      <div class="stat"><b>${tk}<span style="font-size:18px;color:var(--mu)">/${GOAL}</span></b><span>цель дня</span><div class="goal"><i data-w="${Math.min(100,tk/GOAL*100)}"></i></div></div>
+      <div class="stat"><b>${sk}</b><span>${plural(sk,'день','дня','дней')} подряд</span></div>
+      <div class="stat"><b class="${dueN?'due':''}">${dueN}</b><span>на повторение</span></div>
+    </div><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px"><p class="muted" style="margin:0;font-size:14px">${tk>=GOAL?'Цель дня выполнена. Отличная работа!':`До цели дня ${GOAL-tk} ${plural(GOAL-tk,'термин','термина','терминов')}.`}</p><button class="btn pri" data-go="train">Тренироваться</button></div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Прогресс по темам</h2>${topics}</div>
+    <div class="card"><h2>Дальше по плану</h2><div class="next">${next.length?next.map(t=>`<div class="ni${ui.pop===t.id?' pop':''}"><b>${esc(t.term)}</b>${seg(t.id)}<p title="${esc(t.def)}">${esc(t.def)}</p></div>`).join(''):'<div class="empty">Все термины выучены. Добавь новые в справочнике.</div>'}</div></div>
+  </div>
+  <div class="card bk"><div><h2 style="margin-bottom:6px">Резервная копия</h2><p class="muted" style="margin:0;font-size:14px">Прогресс хранится только на этом устройстве. Сохрани копию в файл, чтобы не потерять его или перенести на другой телефон или компьютер.</p><p class="muted" id="bkmsg" style="margin:8px 0 0;font-size:14px"></p></div><div class="row2" style="margin:0"><button class="btn" data-export>Сохранить в файл</button><label class="btn" style="display:inline-flex;align-items:center;justify-content:center">Загрузить из файла<input type="file" accept=".json,application/json" id="imp" hidden></label></div></div>
+  </div>`;
+}
+
+function dict(){
+  return `<div class="view">
+  <div class="top"><div><h1>Справочник</h1><p class="muted">Все термины по темам. Отмечай статус — он попадёт в прогресс.</p></div><button class="btn pri" data-add>+ Добавить термин</button></div>
+  <div class="tools"><label class="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input id="q" type="search" placeholder="Поиск: LTV, маржа, воронка…" value="${esc(ui.q)}" aria-label="Поиск"></label>
+  <div class="seg" role="group" aria-label="Фильтр по статусу">${['Все'].concat(ST).map((l,i)=>`<button data-flt="${i-1}" data-v="${Math.max(0,i-1)}" aria-pressed="${ui.flt===i-1}">${l}</button>`).join('')}</div></div>
+  <div class="chips">${[{id:'all',name:'Все темы'}].concat(SECTIONS,custom.length?[{id:'my',name:'Мои термины'}]:[]).map(s=>`<button class="chip" data-sec="${s.id}" aria-pressed="${ui.sec===s.id}">${esc(s.name)}</button>`).join('')}</div>
+  <div id="list"></div></div>`;
+}
+function list(){
+  const q=ui.q.trim().toLowerCase();
+  const T=all().filter(t=>(ui.sec==='all'||t.sec===ui.sec)&&(ui.flt<0||gs(t.id)===ui.flt)&&(!q||(t.term+' '+t.en+' '+t.def).toLowerCase().includes(q)));
+  const groups=SECTIONS.concat([{id:'my',name:'Мои термины'}]).map(s=>[s,T.filter(t=>t.sec===s.id)]).filter(g=>g[1].length);
+  $('#list').innerHTML=`<div class="count">Найдено ${T.length} ${plural(T.length,'термин','термина','терминов')}</div>`+(T.length?groups.map(([s,ts])=>`<h2 class="sec-h">${esc(s.name)}<span>${ts.length}</span></h2><div class="terms">${ts.map(card).join('')}</div>`).join(''):'<div class="card empty">Ничего не нашлось. Попробуй другое слово или <button class="lnk" data-add>добавь свой термин</button>.</div>');
+}
+function card(t){
+  const mine=t.sec==='my'||t.custom;
+  return `<article class="term${ui.pop===t.id?' pop':''}" data-s="${gs(t.id)}"><div><h3>${esc(t.term)}</h3>${t.en?`<div class="en">${esc(t.en)}</div>`:''}</div><p>${esc(t.def)}</p>${t.f?`<div class="fx">${esc(t.f)}</div>`:''}
+  <div class="trow">${seg(t.id)}${visTerms.has(t.id)?`<button class="lnk" data-visopen="${visTerms.get(t.id)}">На графике</button>`:''}${mine?`<span class="mine">Мой</span><button class="lnk" data-edit="${esc(t.id)}">Изменить</button><button class="lnk warn" data-del="${esc(t.id)}">${ui.del===t.id?'Точно удалить?':'Удалить'}</button>`:''}</div></article>`;
+}
+
+function modal(){
+  const m=$('#modal');if(!ui.edit){m.innerHTML='';return}
+  const t=ui.edit;
+  m.innerHTML=`<div class="modal" data-close><form class="dlg" id="tf"><h2>${t.id?'Изменить термин':'Новый термин'}</h2>
+  <label>Термин*<input name="term" required maxlength="80" value="${esc(t.term)}" placeholder="Например, CLTV"></label>
+  <label>Расшифровка или перевод<input name="en" maxlength="120" value="${esc(t.en)}" placeholder="Customer Lifetime Value"></label>
+  <label>Тема<select name="sec">${SECTIONS.concat([{id:'my',name:'Мои термины'}]).map(s=>`<option value="${s.id}"${(t.sec||'my')===s.id?' selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
+  <label>Определение*<textarea name="def" required maxlength="400">${esc(t.def)}</textarea></label>
+  <label>Формула<input name="f" maxlength="160" value="${esc(t.f)}" placeholder="Необязательно"></label>
+  <div class="err" id="ferr"></div>
+  <div class="row"><button type="button" class="btn" data-close>Отмена</button><button class="btn pri">Сохранить</button></div></form></div>`;
+  setTimeout(()=>m.querySelector('[name=term]')?.focus(),50);
+}
+function saveTerm(f){
+  const v=Object.fromEntries(new FormData(f));v.term=v.term.trim();v.def=v.def.trim();
+  if(!v.term||!v.def){$('#ferr').textContent='Заполни термин и определение';return}
+  const id=ui.edit.id||'my-'+Date.now(),obj={term:v.term,en:v.en.trim(),sec:v.sec,def:v.def,f:v.f.trim()};
+  custom=custom.filter(c=>c.id!==id).concat({...obj,id,custom:true});ls.set('custom',custom);
+  if(termsCol)termsCol.doc(id).set(obj).catch(()=>syncMsg('Термин сохранён только на этом компьютере'));
+  ui.edit=null;ui.pop=id;modal();render();
+}
+function delTerm(id){
+  custom=custom.filter(c=>c.id!==id);ls.set('custom',custom);delete st.status[id];save();
+  if(termsCol)termsCol.doc(id).delete().catch(()=>{});
+  ui.del=null;render();
+}
+
+/* ===== Тренировка ===== */
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const toks=f=>f.split(' ').filter(Boolean);
+const decOk=t=>/^[A-Za-z]/.test(t.term)&&/^[A-Za-z]/.test(t.en||'');
+const fxOk=t=>t.f&&toks(t.f).length>=3&&toks(t.f).length<=9;
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9%]/g,'');
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function others(t,n,key){
+  const pool=all().filter(x=>x.id!==t.id&&x[key]&&x[key]!==t[key]&&(key!=='en'||decOk(x)));
+  const same=shuf(pool.filter(x=>x.sec===t.sec)),rest=shuf(pool.filter(x=>x.sec!==t.sec));
+  return same.concat(rest).slice(0,n);
+}
+const MODES={
+ card:{name:'Карточки',d:'Вспомни определение и переверни карточку',ok:()=>true},
+ t2d:{name:'Термин → определение',d:'Выбери верное определение из четырёх',ok:()=>true},
+ d2t:{name:'Определение → термин',d:'По описанию найди нужный термин',ok:()=>true},
+ tf:{name:'Верно или неверно',d:'Подходит ли определение к термину',ok:()=>true},
+ dec:{name:'Расшифровка',d:'Как расшифровывается аббревиатура',ok:decOk},
+ match:{name:'Пары',d:'Соедини пять терминов с определениями',ok:()=>true},
+ type:{name:'Напиши термин',d:'Введи термин по определению сам',ok:()=>true},
+ fx:{name:'Собери формулу',d:'Расставь части формулы по порядку',ok:fxOk},
+ calc:{name:'Задачи с цифрами',d:'Посчитай метрику по условию задачи',ok:t=>!!CALC[t.id]}};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pickA=a=>a[R(0,a.length-1)];
+const N=n=>(+n).toLocaleString('ru-RU',{maximumFractionDigits:2}),RUB=n=>N(n)+' ₽',r1=x=>Math.round(x*10)/10;
+const CALC={
+'fin:Маржа':()=>{const rev=R(5,60)*100000,m=R(8,45),p=rev*m/100;return{t:`Выручка компании за месяц — ${RUB(rev)}, чистая прибыль — ${RUB(p)}. Какая чистая маржа?`,a:m,w:[r1(p/(rev-p)*100),100-m,m+R(4,12)],u:'%',s:`${N(p)} ÷ ${N(rev)} × 100% = ${m}%`}},
+'fin:Наценка':()=>{const c=R(2,40)*100,m=R(2,15)*10,pr=c*(1+m/100);return{t:`Товар закупили за ${RUB(c)}, а продают за ${RUB(pr)}. Какая наценка?`,a:m,w:[r1((pr-c)/pr*100),Math.round(pr/c*100),m+10],u:'%',s:`(${N(pr)} − ${N(c)}) ÷ ${N(c)} × 100% = ${m}%`}},
+'fin:Валовая прибыль':()=>{const r=R(10,90)*100000,c=Math.round(r*R(30,75)/100/1000)*1000,rent=R(5,20)*10000;return{t:`Выручка — ${RUB(r)}, себестоимость проданного — ${RUB(c)}, аренда офиса — ${RUB(rent)}. Какая валовая прибыль?`,a:r-c,w:[r-c-rent,c,r-c+rent],u:'₽',s:`${N(r)} − ${N(c)} = ${RUB(r-c)}. Аренда — операционный расход, в валовую прибыль она не входит`}},
+'fin:Точка безубыточности':()=>{const f=R(10,60)*10000,p=R(10,50)*100,v=Math.round(p*R(3,7)/100)*10,u=Math.ceil(f/(p-v));return{t:`Постоянные расходы — ${RUB(f)} в месяц, цена товара — ${RUB(p)}, переменные расходы на единицу — ${RUB(v)}. Сколько единиц нужно продать в месяц, чтобы выйти в ноль?`,a:u,w:[Math.ceil(f/p),Math.ceil(f/v),u*2],u:'шт.',s:`${N(f)} ÷ (${N(p)} − ${N(v)}) ≈ ${N(u)} шт.`}},
+'fin:Средний чек':()=>{const o=R(50,800),c=R(8,60)*100,r=o*c;return{t:`За месяц магазин сделал ${N(o)} заказов на ${RUB(r)}. Какой средний чек?`,a:c,w:[Math.round(c*1.25/10)*10,Math.round(c*.8/10)*10,Math.round(c/2)],u:'₽',s:`${N(r)} ÷ ${N(o)} = ${RUB(c)}`}},
+'mkt:CTR':()=>{const i=R(10,200)*1000,c=Math.round(i*R(5,40)/1000),a=r1(c/i*100);return{t:`Объявление показали ${N(i)} раз, по нему кликнули ${N(c)} раз. Какой CTR?`,a,w:[r1(a*10),r1(a/10),r1(a+1.5)],u:'%',s:`${N(c)} ÷ ${N(i)} × 100% = ${N(a)}%`}},
+'mkt:CR':()=>{const v=R(4,40)*250,b=Math.round(v*R(1,12)/100),a=r1(b/v*100);return{t:`На сайт зашли ${N(v)} человек, купили ${N(b)}. Какая конверсия в покупку?`,a,w:[r1(a*2),r1(a/2),r1(100-a)],u:'%',s:`${N(b)} ÷ ${N(v)} × 100% = ${N(a)}%`}},
+'mkt:CPC':()=>{const c=R(200,3000),cpc=R(10,90);return{t:`На рекламу потратили ${RUB(c*cpc)} и получили ${N(c)} кликов. Сколько стоит один клик?`,a:cpc,w:[cpc*2,Math.round(cpc/2),cpc+15],u:'₽',s:`${N(c*cpc)} ÷ ${N(c)} = ${RUB(cpc)}`}},
+'mkt:CPA':()=>{const n=R(20,300),cpa=R(3,40)*50;return{t:`Рекламная кампания стоила ${RUB(n*cpa)} и принесла ${N(n)} покупок. Какой CPA?`,a:cpa,w:[cpa*2,Math.round(cpa/2),cpa+100],u:'₽',s:`${N(n*cpa)} ÷ ${N(n)} = ${RUB(cpa)}`}},
+'mkt:CPM':()=>{const i=R(20,500)*1000,cpm=R(10,80)*10;return{t:`За ${RUB(i*cpm/1000)} рекламу показали ${N(i)} раз. Какой CPM?`,a:cpm,w:[cpm*10,Math.round(cpm/10),cpm+50],u:'₽',s:`${N(i*cpm/1000)} ÷ ${N(i)} × 1000 = ${RUB(cpm)}`}},
+'mkt:ROMI':()=>{const s=R(5,50)*10000,k=R(12,50)/10,inc=s*k,a=Math.round((k-1)*100);return{t:`На маркетинг потратили ${RUB(s)}, он принёс ${RUB(inc)} дохода. Какой ROMI?`,a,w:[Math.round(k*100),Math.round((inc-s)/inc*100),a+50],u:'%',s:`(${N(inc)} − ${N(s)}) ÷ ${N(s)} × 100% = ${a}%`}},
+'unit:LTV':()=>{const a=R(3,20)*100,ch=pickA([2,4,5,10,20]),l=a/(ch/100);return{t:`Клиент платит ${RUB(a)} в месяц, ежемесячный отток — ${ch}%. Чему примерно равен LTV (без учёта маржи)?`,a:l,w:[a*ch,a*12,l/2],u:'₽',s:`${N(a)} ÷ ${ch}% = ${RUB(l)}`}},
+'unit:LTV/CAC':()=>{const cac=R(5,40)*100,r=pickA([0.5,0.8,1.5,2,2.5,3,4,5]),l=cac*r;return{t:`LTV клиента — ${RUB(l)}, CAC — ${RUB(cac)}. Какое соотношение LTV/CAC?`,a:r,w:[Math.round(cac/l*100)/100,r+1,r*2],u:'',s:`${N(l)} ÷ ${N(cac)} = ${N(r)}. Ориентир — от 3`}},
+'unit:Churn Rate':()=>{const s=R(4,40)*50,l=Math.round(s*R(2,15)/100),a=r1(l/s*100);return{t:`В начале месяца было ${N(s)} клиентов, за месяц ушли ${N(l)}. Какой отток?`,a,w:[r1(100-a),r1(a*2),r1(a/2)],u:'%',s:`${N(l)} ÷ ${N(s)} × 100% = ${N(a)}%`}},
+'unit:ARPU':()=>{const u=R(10,200)*100,ar=R(20,300),p=Math.round(u*R(5,30)/100);return{t:`Выручка сервиса за месяц — ${RUB(u*ar)}. Всего пользователей — ${N(u)}, из них платят ${N(p)}. Какой ARPU?`,a:ar,w:[Math.round(u*ar/p),ar*2,Math.round(ar/2)],u:'₽',s:`${N(u*ar)} ÷ ${N(u)} = ${RUB(ar)}. ARPU делят на всех пользователей, ARPPU — только на платящих`}},
+'saas:ARR':()=>{const m=R(5,300)*10000;return{t:`MRR сервиса — ${RUB(m)}. Какой ARR?`,a:m*12,w:[m*10,m*4,m*24],u:'₽',s:`${N(m)} × 12 = ${RUB(m*12)}`}},
+'saas:MRR':()=>{const n=R(50,900),p=pickA([290,490,990,1490,2990]);return{t:`У сервиса ${N(n)} подписчиков, каждый платит ${RUB(p)} в месяц. Какой MRR?`,a:n*p,w:[n*p*12,Math.round(n*p/12),n*p*2],u:'₽',s:`${N(n)} × ${N(p)} = ${RUB(n*p)}`}},
+'start:Runway':()=>{const b=R(5,40)*100000,m=R(4,24);return{t:`На счету стартапа ${RUB(b*m)}, burn rate — ${RUB(b)} в месяц. На сколько месяцев хватит денег?`,a:m,w:[m*2,m+6,Math.max(1,Math.round(m/2))],u:'мес.',s:`${N(b*m)} ÷ ${N(b)} = ${m} мес.`}},
+'start:Burn Rate':()=>{const e=R(8,40)*100000,r=R(1,7)*100000;return{t:`Расходы стартапа — ${RUB(e)} в месяц, выручка — ${RUB(r)} в месяц. Какой чистый burn rate?`,a:e-r,w:[e,e+r,r],u:'₽',s:`${N(e)} − ${N(r)} = ${RUB(e-r)}`}},
+'start:Доля':()=>{const pre=R(2,20)*10,inv=R(1,10)*5,a=r1(inv/(pre+inv)*100);return{t:`Инвестор вкладывает ${inv} млн ₽ при оценке pre-money ${pre} млн ₽. Какую долю он получит?`,a,w:[r1(inv/pre*100),r1(pre/(pre+inv)*100),r1(a+5)],u:'%',s:`${inv} ÷ (${pre} + ${inv}) × 100% = ${N(a)}%`}},
+'start:Pre-money / Post-money':()=>{const pre=R(2,20)*10,inv=R(1,10)*5;return{t:`Оценка стартапа до раунда — ${pre} млн ₽, инвестор вкладывает ${inv} млн ₽. Какая оценка post-money?`,a:pre+inv,w:[Math.abs(pre-inv)||pre+inv*2,pre+inv*2,pre],u:'млн ₽',s:`${pre} + ${inv} = ${pre+inv} млн ₽`}},
+'strat:Take Rate':()=>{const g=R(10,200)*100000,t=R(5,30);return{t:`GMV маркетплейса за месяц — ${RUB(g)}, выручка самой площадки — ${RUB(g*t/100)}. Какой take rate?`,a:t,w:[100-t,t*2,Math.max(1,Math.round(t/2))],u:'%',s:`${N(g*t/100)} ÷ ${N(g)} × 100% = ${t}%`}},
+'unit:Stickiness':()=>{const mau=R(10,100)*1000,s=R(10,60);return{t:`MAU приложения — ${N(mau)}, DAU — ${N(mau*s/100)}. Какая «липкость» продукта?`,a:s,w:[100-s,s>50?Math.round(s/2):s*2,s+10],u:'%',s:`${N(mau*s/100)} ÷ ${N(mau)} × 100% = ${s}%`}}};
+const fa=(x,u)=>u==='₽'?RUB(x):u==='%'?N(x)+'%':u?N(x)+' '+u:N(x);
+function calcOpts(a,w){const r=x=>Math.round(x*100)/100,A=r(a),set=[A];for(const x of w.map(r))if(x>0&&!set.includes(x))set.push(x);let g=0;while(set.length<4&&g++<50){const x=r(A*(1+pickA([-1,1])*R(15,60)/100));if(x>0&&!set.includes(x))set.push(x)}return{A,vals:set.slice(0,4)}}
+function mk(type,t){
+  if(type==='card')return{type,id:t.id};
+  if(type==='t2d'){const o=others(t,3,'def');return{type:'mc',kind:type,id:t.id,k:'Что означает термин?',big:t.term,sub:t.en,opts:shuf([t,...o]).map(x=>({v:x.def,ok:x.id===t.id}))}}
+  if(type==='d2t'){const o=others(t,3,'term');return{type:'mc',kind:type,id:t.id,k:'Какой термин подходит?',text:t.def,opts:shuf([t,...o]).map(x=>({v:x.term,ok:x.id===t.id}))}}
+  if(type==='dec'){const o=others(t,3,'en');return{type:'mc',kind:type,id:t.id,k:'Как расшифровывается?',big:t.term,opts:shuf([t,...o]).map(x=>({v:x.en,ok:x.id===t.id}))}}
+  if(type==='tf'){const truth=Math.random()<.5,o=truth?t:others(t,1,'def')[0]||t;return{type,id:t.id,big:t.term,text:o.def,truth:truth||o.id===t.id}}
+  if(type==='type')return{type,id:t.id,text:t.def,ans:t.term,val:''};
+  if(type==='calc'){const g=CALC[t.id](),{A,vals}=calcOpts(g.a,g.w);return{type:'mc',kind:type,id:t.id,k:'Задача · '+t.term,text:g.t,sol:g.s+(t.f?'. Формула: '+t.f:''),opts:shuf(vals).map(x=>({v:fa(x,g.u),ok:x===A}))}}
+  if(type==='fx'){const a=toks(t.f),ex=shuf(all().filter(x=>x.f&&x.id!==t.id).flatMap(x=>toks(x.f)).filter(w=>!a.includes(w)&&/[a-zа-я]/i.test(w))).filter((w,i,s)=>s.indexOf(w)===i).slice(0,2);
+    return{type,id:t.id,big:t.term,ans:a,pool:shuf(a.concat(ex)),built:[]}}
+}
+function mkMatch(ts){return{type:'match',ids:ts.map(t=>t.id),L:shuf(ts),R:shuf(ts),sel:null,done:[],bad:[],shake:null}}
+function scopeTerms(){return all().filter(t=>tr.scope==='all'||t.sec===tr.scope)}
+let tr={phase:'start',scope:'all',qs:[],i:0,res:[]};
+function smartPlan(){
+  const P=scopeTerms(),due=shuf(P.filter(t=>isDue(t.id))).sort((a,b)=>(st.status[a.id].next||'').localeCompare(st.status[b.id].next||'')),nw=shuf(P.filter(t=>!st.status[t.id]||gs(t.id)===0));
+  let pick=due.slice(0,10);pick=pick.concat(nw.slice(0,Math.min(5,10-pick.length)));
+  if(pick.length<5)pick=pick.concat(shuf(P.filter(t=>!pick.includes(t))).slice(0,5-pick.length));
+  return{due:Math.min(due.length,10),nw:Math.min(nw.length,Math.max(0,Math.min(5,10-due.length))),pick};
+}
+function startTrain(mode){
+  let qs=[];
+  if(mode==='smart'){
+    const{pick}=smartPlan();
+    qs=pick.map(t=>{const l=lvlOf(t.id);const ty=l===0?'card':l===1?'t2d':l===2?'d2t':l===3?(decOk(t)?'dec':'tf'):l===4?(CALC[t.id]?'calc':'tf'):l>=6?pickA(['type'].concat(fxOk(t)?['fx']:[],CALC[t.id]?['calc']:[])):'type';return mk(ty,t)});
+    const mid=pick.filter(t=>{const l=lvlOf(t.id);return l>=1&&l<=4});
+    if(mid.length>=5)qs.push(mkMatch(shuf(mid).slice(0,5)));
+  }else if(mode==='match'){
+    const P=shuf(scopeTerms());const ns=P.filter(t=>gs(t.id)<2),base=ns.length>=10?ns:P;
+    for(let i=0;i+5<=Math.min(base.length,15);i+=5)qs.push(mkMatch(base.slice(i,i+5)));
+  }else{
+    const P=shuf(scopeTerms().filter(MODES[mode].ok));const ns=P.filter(t=>gs(t.id)<2);
+    qs=ns.concat(P.filter(t=>gs(t.id)===2)).slice(0,10).map(t=>mk(mode,t));
+  }
+  if(!qs.length)return;
+  tr={...tr,phase:'q',mode,qs,i:0,res:[]};renderTrain();
+}
+function grade(q,ok){q.done=true;q.ok=ok;tr.res.push({id:q.id,ok});apply(q.id,ok,q.type)}
+function nextQ(){if(tr.i<tr.qs.length-1){tr.i++;renderTrain(true)}else{tr.phase='done';renderTrain(true)}}
+const byId=id=>all().find(t=>t.id===id)||{term:'?',def:''};
+function fbBox(q,okText,noText){
+  if(!q.done)return'';const t=byId(q.id);
+  return `<div class="fb ${q.ok?'ok':'no'}"><div><b>${q.ok?okText:noText}</b>${q.sol?`<p>${esc(q.sol)}</p>`:q.ok?'':`<p><strong>${esc(t.term)}</strong> — ${esc(t.def)}</p>`}</div><button class="btn pri" data-tr="next">Дальше</button></div>`;
+}
+function qView(q){
+  if(q.type==='card'){const t=byId(q.id);
+    return `<div class="flip${q.flip?' on':''}"><div class="fin"><div class="face"><div class="qk">Карточка · вспомни определение</div><div class="qt">${esc(t.term)}</div>${t.en?`<div class="qs">${esc(t.en)}</div>`:''}</div><div class="face back"><div class="qk">${esc(t.term)}</div><div class="qd">${esc(t.def)}</div>${t.f?`<div class="fx">${esc(t.f)}</div>`:''}</div></div></div>
+    <div class="row2">${q.flip?`<button class="btn nob" data-tr="card" data-v="0">Не знал</button><button class="btn okb" data-tr="card" data-v="1">Знал</button>`:`<button class="btn pri" data-tr="flip">Показать ответ</button>`}</div>`}
+  if(q.type==='mc')return `<div class="qcard"><div class="qk">${q.k}</div>${q.big?`<div class="qt">${esc(q.big)}</div>`:''}${q.sub&&q.kind!=='dec'?`<div class="qs">${esc(q.sub)}</div>`:''}${q.text?`<div class="qd">${esc(q.text)}</div>`:''}
+    <div class="opts">${q.opts.map((o,i)=>`<button class="opt${q.done&&o.ok?' ok':''}${q.done&&q.pick===i&&!o.ok?' no':''}" data-tr="opt" data-v="${i}"${q.done?' disabled':''}><kbd>${i+1}</kbd><span>${esc(o.v)}</span></button>`).join('')}</div>${fbBox(q,'Верно!','Не совсем')}</div>`;
+  if(q.type==='tf')return `<div class="qcard"><div class="qk">Верно или неверно?</div><div class="qt">${esc(q.big)}</div><div class="qd" style="margin-top:14px">${esc(q.text)}</div>
+    <div class="row2"><button class="btn nob" data-tr="tf" data-v="0"${q.done?' disabled':''}>Неверно</button><button class="btn okb" data-tr="tf" data-v="1"${q.done?' disabled':''}>Верно</button></div>${fbBox(q,q.truth?'Да, это оно':'Правильно, это про другое','Не совсем')}</div>`;
+  if(q.type==='type')return `<div class="qcard"><div class="qk">Напиши термин</div><div class="qd">${esc(q.text)}</div>
+    <form data-typef><input class="tin${q.done?(q.ok?' ok':' no'):''}" id="tin" autocomplete="off" placeholder="Твой ответ" value="${esc(q.val)}"${q.done?' disabled':''}>${q.done?'':'<div class="row2"><button class="btn" type="button" data-tr="skip">Не знаю</button><button class="btn pri">Проверить</button></div>'}</form>
+    ${fbBox(q,q.near?`Засчитано, точное написание: ${esc(q.ans)}`:'Верно!','Не совсем')}</div>`;
+  if(q.type==='fx')return `<div class="qcard"><div class="qk">Собери формулу</div><div class="qt">${esc(q.big)} =</div>
+    <div class="built${q.done?(q.ok?' ok':' no'):''}">${q.built.length?q.built.map((ix,k)=>`<button class="tok" data-tr="unbuild" data-v="${k}"${q.done?' disabled':''}>${esc(q.pool[ix])}</button>`).join(''):'<span class="muted" style="padding:0 6px;font-size:14px">Нажимай на части формулы ниже по порядку</span>'}</div>
+    <div class="pool">${q.pool.map((w,ix)=>`<button class="tok" data-tr="build" data-v="${ix}"${q.built.includes(ix)||q.done?' disabled':''}>${esc(w)}</button>`).join('')}</div>
+    ${q.done?'':`<div class="row2"><button class="btn" data-tr="skip">Не знаю</button><button class="btn pri" data-tr="fxcheck"${q.built.length?'':' disabled'}>Проверить</button></div>`}${q.done&&!q.ok?`<div class="fb no"><div><b>Не совсем</b><p>${esc(q.big)} = ${esc(q.ans.join(' '))}</p></div><button class="btn pri" data-tr="next">Дальше</button></div>`:q.done?fbBox(q,'Формула собрана верно!',''):''}</div>`;
+  if(q.type==='match'){const all5=q.done;
+    return `<div class="qcard"><div class="qk">Пары · выбери термин, затем его определение</div>
+    <div class="mgrid"><div class="mcol">${q.L.map(t=>`<button class="mi l${q.done.includes(t.id)?' done':''}${q.sel===t.id?' sel':''}${q.shake===t.id?' shake':''}" data-tr="ml" data-v="${esc(t.id)}">${esc(t.term)}</button>`).join('')}</div>
+    <div class="mcol">${q.R.map(t=>`<button class="mi${q.done.includes(t.id)?' done':''}${q.shake==='r'+t.id?' shake':''}" data-tr="mr" data-v="${esc(t.id)}">${esc(t.def)}</button>`).join('')}</div></div>
+    ${q.done.length===q.ids.length?`<div class="fb ${q.bad.length?'no':'ok'}"><div><b>${q.bad.length?`Готово, ошибок: ${q.bad.length}`:'Все пары без ошибок!'}</b></div><button class="btn pri" data-tr="next">Дальше</button></div>`:''}</div>`}
+}
+function trainView(){
+  if(tr.phase==='start'){
+    const p=smartPlan(),secs=[{id:'all',name:'Все темы'}].concat(SECTIONS,custom.length?[{id:'my',name:'Мои термины'}]:[]);
+    const cnt=m=>scopeTerms().filter(MODES[m].ok).length;
+    return `<div class="view"><div class="top"><div><h1>Тренировка</h1><p class="muted">Умная тренировка сама подбирает упражнения: от карточек к вводу термина и формулам.</p></div></div>
+    <div class="tgrid"><button class="smart" data-tr="start" data-v="smart"><div class="qk" style="margin:0">Рекомендуем</div><h2>Умная тренировка</h2><p class="muted" style="margin:0">Термины на повторение и новые, каждый — в упражнении под свой уровень.</p>
+      <div class="nums"><div><b>${p.due}</b><span>на повторение</span></div><div><b>${p.nw}</b><span>новых</span></div></div><span class="go">Начать</span></button>
+    <div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode" data-tr="start" data-v="${k}"${cnt(k)<(k==='match'?5:1)?' disabled':''}><b>${m.name}</b><span>${m.d}</span></button>`).join('')}</div></div>
+    <div class="scope"><h2>Темы для тренировки</h2><div class="chips">${secs.map(s=>`<button class="chip" data-tr="scope" data-v="${s.id}" aria-pressed="${tr.scope===s.id}">${esc(s.name)}</button>`).join('')}</div></div></div>`;
+  }
+  if(tr.phase==='done'){
+    const ok=tr.res.filter(r=>r.ok).length,n=tr.res.length,miss=[...new Set(tr.res.filter(r=>!r.ok).map(r=>r.id))];
+    return `<div class="view qbox"><div class="qcard"><div class="qk">Тренировка завершена</div><div class="score"><b>${ok}</b><span class="muted">из ${n} верно</span></div>
+    <div class="qbar" style="margin-top:16px"><i style="width:${n?ok/n*100:0}%"></i></div>
+    ${miss.length?`<h2 style="font-size:18px;margin-top:24px">Стоит повторить</h2><div class="miss">${miss.map(id=>{const t=byId(id);return `<div><b>${esc(t.term)}</b><span>${esc(t.def)}</span></div>`}).join('')}</div>`:'<p class="muted" style="margin-top:18px">Без единой ошибки. Термины поднялись на уровень выше.</p>'}
+    <div class="row2"><button class="btn" data-go="home">На главную</button><button class="btn pri" data-tr="again">Ещё раз</button></div></div></div>`;
+  }
+  const q=tr.qs[tr.i];
+  return `<div class="view qbox" style="animation:none"><div class="qhead"><button class="lnk" data-tr="quit">Завершить</button><div class="qbar"><i style="width:${tr.i/tr.qs.length*100}%"></i></div><span class="qn">${tr.i+1} из ${tr.qs.length}</span></div><div id="qslot">${qView(q)}</div></div>`;
+}
+function renderTrain(fresh){
+  const main=$('#main');main.innerHTML=trainView();main.dataset.v='train';
+  if(!fresh){const c=main.querySelector('.qcard');if(c)c.style.animation='none'}
+  const ti=$('#tin');if(ti&&!ti.disabled)ti.focus();
+  if(tr.phase==='q'){const nb=main.querySelector('[data-tr=next]');if(nb)nb.focus()}
+}
+function trClick(b){
+  const a=b.dataset.tr,v=b.dataset.v,q=tr.qs[tr.i];
+  if(a==='start')return startTrain(v);
+  if(a==='scope'){tr.scope=v;return renderTrain(true)}
+  if(a==='again'){tr.phase='start';return renderTrain(true)}
+  if(a==='quit'){tr.phase=tr.res.length?'done':'start';return renderTrain(true)}
+  if(a==='next')return nextQ();
+  if(a==='flip'){q.flip=true;return renderTrain()}
+  if(a==='card'){if(!q.done){grade(q,v==='1')}return nextQ()}
+  if(a==='opt'&&!q.done){q.pick=+v;grade(q,q.opts[+v].ok);return renderTrain()}
+  if(a==='tf'&&!q.done){grade(q,(v==='1')===q.truth);return renderTrain()}
+  if(a==='skip'&&!q.done){if(q.type==='type')q.val=$('#tin')?.value||'';grade(q,false);return renderTrain()}
+  if(a==='build'&&!q.done){q.built.push(+v);return renderTrain()}
+  if(a==='unbuild'&&!q.done){q.built.splice(+v,1);return renderTrain()}
+  if(a==='fxcheck'&&!q.done){grade(q,q.built.map(i=>q.pool[i]).join(' ')===q.ans.join(' '));return renderTrain()}
+  if(a==='ml'){q.sel=v;q.shake=null;return renderTrain()}
+  if(a==='mr'&&q.sel){
+    if(v===q.sel){q.done.push(v);q.sel=null;q.shake=null;
+      if(q.done.length===q.ids.length){q.ids.forEach(id=>{const ok=!q.bad.includes(id);tr.res.push({id,ok});apply(id,ok,'match')})}}
+    else{if(!q.bad.includes(q.sel))q.bad.push(q.sel);q.shake='r'+v}
+    return renderTrain();
+  }
+}
+function checkType(){
+  const q=tr.qs[tr.i];if(!q||q.type!=='type'||q.done)return;
+  q.val=$('#tin').value;const a=norm(q.val);if(!a)return;
+  const vars=[q.ans].concat(q.ans.split('/')).map(norm).filter(Boolean);
+  const best=Math.min(...vars.map(x=>lev(a,x)));const tol=vars[0].length<=5?0:vars[0].length<=10?1:2;
+  q.near=best>0&&best<=tol;grade(q,best<=tol);renderTrain();
+}
+
+/* ===== Наглядно ===== */
+const fmS=n=>{const a=Math.abs(n),s=n<0?'−':'';return a>=1e9?s+N(r1(a/1e9))+' млрд':a>=1e6?s+N(r1(a/1e6))+' млн':a>=1e4?s+N(Math.round(a/1e3))+' тыс':s+N(Math.round(a))};
+const fmM=n=>fmS(n)+' ₽',pc=x=>isFinite(x)?N(r1(x*100))+'%':'—';
+const FMT={m:fmM,r:RUB,'%':v=>N(v)+'%',mn:v=>N(v)+' млн ₽'};
+function lineSvg(W,H,{n,series,mark,yf,xf}){
+  const pl=W<520?48:66,pr=14,pt=16,pb=28,vals=series.flatMap(s=>s.v);
+  let lo=Math.min(0,...vals),hi=Math.max(0,...vals);if(hi===lo)hi=lo+1;const pd=(hi-lo)*.1;hi+=pd;if(lo<0)lo-=pd;
+  const x=i=>pl+(W-pl-pr)*i/(n-1),y=v=>pt+(H-pt-pb)*(hi-v)/(hi-lo);
+  let g='';const tk=[...new Set([lo,0,(hi-pd)/2,hi-pd].map(v=>Math.round(v)))].filter(v=>v>=lo&&v<=hi);
+  tk.forEach(v=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ln)"${v===0?' stroke-width="1.5"':' stroke-dasharray="3 5"'}/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${yf(v)}</text>`});
+  const st=Math.max(1,Math.ceil((n-1)/(W<520?3:6)));
+  for(let i=0;i<n;i+=st)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="${i===0?'start':x(i)>W-40?'end':'middle'}">${xf(i)}</text>`;
+  series.forEach((s,j)=>{g+=`<path d="${s.v.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(s.lab){const lv=s.v[n-1];g+=`<text class="vl" x="${x(n-1)}" y="${y(lv)+(j?18:-10)}" text-anchor="end" style="fill:${s.c}">${s.lab}</text>`}});
+  if(mark){const mx=x(mark.i),my=y(mark.v);g+=`<line x1="${mx}" x2="${mx}" y1="${pt}" y2="${H-pb}" stroke="var(--mu)" stroke-dasharray="2 4"/><circle cx="${mx}" cy="${my}" r="6" fill="var(--sf)" stroke="${mark.c||'var(--ac)'}" stroke-width="3"/><text class="vl" x="${mx+(mx>W*.7?-12:12)}" y="${my>H-pb-30?my-14:my+24}" text-anchor="${mx>W*.7?'end':'start'}">${mark.lab}</text>`}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+}
+function waterfall(W,H,items){
+  const sm=W<640,pt=26,pb=sm?24:42,n=items.length,bw=W/n;let lev=0;
+  const bars=items.map(it=>{let a,b;if(it.tot){a=0;b=it.v;lev=it.v}else{a=lev;b=lev+it.v;lev=b}return{...it,a,b}});
+  const lo=Math.min(0,...bars.flatMap(b=>[b.a,b.b])),hi=Math.max(...bars.flatMap(b=>[b.a,b.b]))||1;
+  const y=v=>pt+(H-pt-pb)*(hi-v)/(hi-lo);let g=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ln)" stroke-width="1.5"/>`;
+  bars.forEach((b,i)=>{const cx=bw*i+bw/2,w=bw*.62,top=y(Math.max(b.a,b.b)),h=Math.max(2,Math.abs(y(b.a)-y(b.b)));
+    const fill=b.tot?(b.v>=0?'var(--ac)':'var(--bad)'):'var(--new)';
+    g+=`<rect x="${cx-w/2}" y="${top}" width="${w}" height="${h}" rx="4" fill="${fill}"/>`;
+    if(i<n-1)g+=`<line x1="${cx+w/2}" x2="${cx+bw-w/2}" y1="${y(b.b)}" y2="${y(b.b)}" stroke="var(--mu)" stroke-dasharray="2 3"/>`;
+    const neg=b.tot&&b.v<0,tx=i===0?'start':i===n-1?'end':'middle',xx=i===0?cx-w/2:i===n-1?cx+w/2:cx;if(sm&&!b.tot)return;g+=`<text class="${b.tot?'vl':''}" x="${xx}" y="${neg?top+h+14:top-7}" text-anchor="${tx}">${(b.tot?'':'−')+fmS(Math.abs(b.v))}</text>`;
+    const lab=sm?b.s:b.l,ws=lab.split(' '),l1=[],l2=[];ws.forEach(wd=>(l1.join(' ').length+wd.length<11&&!l2.length?l1:l2).push(wd));
+    g+=`<text x="${xx}" y="${H-pb+16}" text-anchor="${tx}">${esc(l1.join(' '))}</text>${l2.length&&!sm?`<text x="${cx}" y="${H-pb+30}" text-anchor="middle">${esc(l2.join(' '))}</text>`:''}`;});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+}
+const VIS=[
+{id:'pl',name:'От выручки до прибыли',d:'Как из выручки шаг за шагом вычитаются расходы и что в итоге остаётся компании.',terms:['fin:Выручка','fin:Себестоимость','fin:Валовая прибыль','fin:Операционные расходы','fin:EBITDA','fin:Операционная прибыль','fin:Чистая прибыль','fin:Маржа','fin:P&L'],
+ inp:[['rev','Выручка за год',1e6,100e6,1e6,30e6,'m'],['cogs','Себестоимость, % от выручки',10,90,1,55,'%'],['opex','Операционные расходы (OPEX)',0,50e6,5e5,7e6,'m'],['am','Амортизация',0,10e6,1e5,1.5e6,'m'],['int','Проценты по кредитам',0,10e6,1e5,1e6,'m'],['tax','Налог на прибыль, %',0,40,1,20,'%']],
+ calc(v){const cogs=v.rev*v.cogs/100,gp=v.rev-cogs,eb=gp-v.opex,ebit=eb-v.am,ebt=ebit-v.int,tax=Math.max(0,ebt)*v.tax/100,net=ebt-tax;
+  return{st:[['Валовая маржа',pc(gp/v.rev)],['Маржа EBITDA',pc(eb/v.rev),eb<0?'bad':''],['Чистая прибыль',fmM(net),net>=0?'hl':'bad'],['Чистая маржа',pc(net/v.rev),net<0?'bad':'']],
+  note:net<0?'Компания в убытке: расходы больше выручки. Попробуй снизить себестоимость или OPEX.':'Зелёные столбцы — промежуточные итоги отчёта P&L, серые — то, что из них вычитается.',
+  draw:(W,H)=>waterfall(W,H,[{l:'Выручка',s:'Выручка',v:v.rev,tot:1},{l:'Себестоимость',s:'COGS',v:-cogs},{l:'Валовая прибыль',s:'Валовая',v:gp,tot:1},{l:'OPEX',s:'OPEX',v:-v.opex},{l:'EBITDA',s:'EBITDA',v:eb,tot:1},{l:'Амортизация',s:'Аморт.',v:-v.am},{l:'EBIT',s:'EBIT',v:ebit,tot:1},{l:'Проценты и налоги',s:'%+налог',v:-(v.int+tax)},{l:'Чистая прибыль',s:'Чистая',v:net,tot:1}])}}},
+{id:'unit',name:'Юнит-экономика',d:'Сколько клиент приносит за всё время и окупается ли его привлечение.',terms:['unit:LTV','unit:CAC','unit:LTV/CAC','unit:Срок окупаемости CAC','unit:ARPU','unit:Churn Rate','unit:Юнит-экономика'],
+ inp:[['arpu','ARPU в месяц',100,10000,50,990,'r'],['gm','Маржа с клиента, %',10,100,1,70,'%'],['ch','Отток в месяц, %',1,30,.5,5,'%'],['cac','CAC — цена привлечения',100,50000,100,6000,'r']],
+ calc(v){const m=v.arpu*v.gm/100,ltv=m/(v.ch/100),ra=ltv/v.cac,cum=[-v.cac];for(let k=1;k<=36;k++)cum.push(cum[k-1]+m*Math.pow(1-v.ch/100,k-1));const pb=cum.findIndex(x=>x>=0);
+  return{st:[['LTV (по марже)',fmM(ltv),'hl'],['LTV / CAC',N(r1(ra)),ra>=3?'hl':ra<1?'bad':''],['Окупаемость CAC',pb<0?'больше 3 лет':pb+' мес.',pb<0?'bad':''],['Срок жизни клиента',N(r1(100/v.ch))+' мес.']],
+  note:ra>=3?'Здоровая модель: клиент приносит минимум втрое больше, чем стоит его привлечение.':ra>=1?'На грани: привлечение окупается, но запас маленький. Ориентир — LTV/CAC от 3.':'Убыточно: клиент приносит меньше, чем стоит его привлечение.',
+  draw:(W,H)=>lineSvg(W,H,{n:37,series:[{v:cum,c:'var(--ac)',lab:W<520?'Прибыль с клиента':'Прибыль с клиента нарастающим итогом'}],mark:pb>0?{i:pb,v:cum[pb],lab:'окупился за '+pb+' мес.'}:null,yf:fmS,xf:i=>i+' мес'})}}},
+{id:'fun',name:'Воронка продаж',d:'Как рекламный бюджет превращается в клики, заявки и покупки и сколько стоит каждый шаг.',terms:['mkt:Воронка продаж','mkt:CPM','mkt:CTR','mkt:CPC','mkt:CPL','mkt:CPA','mkt:CR','mkt:ROMI','fin:Средний чек'],
+ inp:[['bud','Рекламный бюджет',10000,2e6,10000,200000,'r'],['cpm','CPM — цена 1000 показов',50,1500,10,300,'r'],['ctr','CTR, %',.1,10,.1,1.5,'%'],['crl','Конверсия клика в заявку, %',1,50,.5,10,'%'],['crs','Конверсия заявки в покупку, %',1,80,1,25,'%'],['aov','Средний чек',300,100000,100,5000,'r']],
+ calc(v){const im=v.bud/v.cpm*1000,cl=im*v.ctr/100,ld=cl*v.crl/100,sl=ld*v.crs/100,rev=sl*v.aov,ro=(rev-v.bud)/v.bud,f=x=>x>=.5?fmM(x):'—';
+  const stg=[['Показы',im,''],['Клики',cl,'CTR '+N(v.ctr)+'%'],['Заявки',ld,'CR '+N(v.crl)+'%'],['Покупки',sl,'CR '+N(v.crs)+'%']];
+  return{html:'fun',st:[['CPC',f(v.bud/cl)],['CPL',ld>=.5?f(v.bud/ld):'—'],['CPA',sl>=.5?f(v.bud/sl):'—'],['ROMI по выручке',pc(ro),ro>=0?'hl':'bad']],
+  note:`Выручка с кампании — ${fmM(rev)} при бюджете ${fmM(v.bud)}. Здесь ROMI считается по выручке, по прибыли он будет ниже.`,
+  draw:()=>stg.map(([l,x,c])=>`<div class="fr"><div class="fb2" style="width:${Math.max(30,Math.log10(x+1)/Math.log10(im+1)*100)}%"><span class="muted">${l}</span><b>${N(Math.round(x))}</b></div><div class="fc">${c}</div></div>`).join('')}}},
+{id:'be',name:'Точка безубыточности',d:'Сколько нужно продать, чтобы выручка покрыла все расходы.',terms:['fin:Точка безубыточности','fin:Постоянные расходы','fin:Переменные расходы','fin:Выручка'],
+ inp:[['fix','Постоянные расходы в месяц',10000,3e6,10000,300000,'r'],['pr','Цена за единицу',100,50000,50,2000,'r'],['vc','Переменные расходы на единицу',0,40000,50,1200,'r']],
+ calc(v){const md=v.pr-v.vc,be=md>0?Math.ceil(v.fix/md):Infinity,xm=isFinite(be)?Math.max(10,be*2):100,n=21,u=i=>xm*i/(n-1);
+  const rv=[],cs=[];for(let i=0;i<n;i++){rv.push(u(i)*v.pr);cs.push(v.fix+u(i)*v.vc)}
+  return{st:[['Маржинальный доход с единицы',RUB(md),md>0?'':'bad'],['Точка безубыточности',isFinite(be)?N(be)+' шт.':'недостижима',isFinite(be)?'hl':'bad'],['Выручка в этой точке',isFinite(be)?fmM(be*v.pr):'—']],
+  note:md<=0?'Цена не покрывает переменные расходы: каждая продажа увеличивает убыток.':'Левее пересечения линий бизнес в убытке, правее — в прибыли.',
+  draw:(W,H)=>lineSvg(W,H,{n,series:[{v:rv,c:'var(--ac)',lab:'Выручка'},{v:cs,c:'var(--gold)',lab:'Расходы'}],mark:isFinite(be)?{i:be/xm*(n-1),v:be*v.pr,lab:'ноль при '+N(be)+' шт.'}:null,yf:fmS,xf:i=>N(Math.round(u(i)))+(i?'':' шт.')})}}},
+{id:'run',name:'Runway стартапа',d:'На сколько месяцев хватит денег и когда стартап выйдет в плюс.',terms:['start:Runway','start:Burn Rate','fin:Денежный поток','fin:Выручка'],
+ inp:[['cash','Деньги на счету',5e5,100e6,5e5,12e6,'m'],['exp','Расходы в месяц',1e5,10e6,5e4,1.5e6,'m'],['rev','Выручка в месяц',0,10e6,5e4,4e5,'m'],['g','Рост выручки в месяц, %',0,25,.5,6,'%']],
+ calc(v){const c=[v.cash],r=k=>v.rev*Math.pow(1+v.g/100,k);for(let k=1;k<=36;k++)c.push(c[k-1]+r(k-1)-v.exp);const run=c.findIndex(x=>x<0);let be=-1;for(let k=0;k<=36;k++)if(r(k)>=v.exp){be=k;break}
+  return{st:[['Burn rate сейчас',fmM(Math.max(0,v.exp-v.rev)),''],['Runway',run<0?'больше 3 лет':'≈ '+run+' мес.',run<0?'hl':run<12?'bad':''],['Выход в плюс',be<0?'не за 3 года':be===0?'уже в плюсе':'через '+be+' мес.',be>=0&&(run<0||be<run)?'hl':'']],
+  note:run>0?`Без новых денег касса опустеет примерно через ${run} мес. Новый раунд обычно начинают поднимать минимум за полгода до этого.`:'Денег хватает больше чем на 3 года, либо стартап выходит в плюс раньше, чем они заканчиваются.',
+  draw:(W,H)=>lineSvg(W,H,{n:37,series:[{v:c,c:'var(--ac)',lab:'Деньги на счету'}],mark:run>0?{i:run,v:c[run],lab:'деньги кончились',c:'var(--bad)'}:be>0?{i:be,v:c[be],lab:'выход в плюс'}:null,yf:fmS,xf:i=>i+' мес'})}}},
+{id:'dil',name:'Раунды и размытие доли',d:'Как с каждым раундом инвестиций уменьшается доля основателей — и растёт её стоимость.',terms:['start:Размытие','start:Доля','start:Pre-money / Post-money','start:Pre-seed / Seed','start:Раунды A, B, C','start:Cap Table'],
+ inp:[['spre','Seed: оценка pre-money',10,500,5,50,'mn'],['sinv','Seed: инвестиции',1,200,1,10,'mn'],['apre','Раунд A: pre-money',50,3000,10,250,'mn'],['ainv','Раунд A: инвестиции',5,1000,5,60,'mn'],['bpre','Раунд B: pre-money',200,20000,50,1200,'mn'],['binv','Раунд B: инвестиции',20,5000,10,300,'mn']],
+ calc(v){const C=['var(--ac)','var(--gold)','#7d93b5','var(--mu)'],L=['Основатели','Seed','Раунд A','Раунд B'];let sh=[1];const rows=[['До раундов',sh.slice(),0]];
+  [['Seed',v.spre,v.sinv],['Раунд A',v.apre,v.ainv],['Раунд B',v.bpre,v.binv]].forEach(([nm,p,i])=>{const k=p/(p+i);sh=sh.map(x=>x*k).concat(i/(p+i));rows.push(['После: '+nm,sh.slice(),p+i])});
+  const post=v.bpre+v.binv,F=sh[0];
+  return{html:'dil',st:[['Доля основателей',pc(F),'hl'],['Её стоимость',N(r1(F*post))+' млн ₽'],['Оценка после B',N(post)+' млн ₽']],
+  note:v.apre<v.spre+v.sinv||v.bpre<v.apre+v.ainv?'Внимание: оценка раунда ниже предыдущего post-money — это «down round», он особенно сильно размывает основателей.':'Каждый раунд выпускает новые акции: доля основателей падает, но при растущей оценке она стоит всё больше.',
+  draw:()=>rows.map(([l,s,p])=>`<div class="dr"><div><span>${l}</span><span class="muted">${p?'оценка '+N(p)+' млн ₽':''}</span></div><div class="dbar">${s.map((x,j)=>`<i style="width:${x*100}%;background:${C[j]}" title="${L[j]}: ${pc(x)}"></i>`).join('')}</div></div>`).join('')+`<div class="dleg">${L.map((l,j)=>`<span><i style="background:${C[j]}"></i>${l}</span>`).join('')}</div>`}}}];
+let vv=ls.get('vis',{}),lastW=0;
+const tool=()=>VIS.find(t=>t.id===ui.vis)||VIS[0];
+const vals=t=>{const o={};t.inp.forEach(([k,,,,,d])=>o[k]=vv[t.id]?.[k]??d);return o};
+function visView(){
+  const t=tool(),v=vals(t);
+  return `<div class="view"><div class="top"><div><h1>Наглядно</h1><p class="muted">Двигай ползунки и смотри, как меняются метрики. Все цифры примерные, для понимания.</p></div></div>
+  <div class="chips vtabs">${VIS.map(x=>`<button class="chip" data-vis="${x.id}" aria-pressed="${x.id===t.id}">${x.name}</button>`).join('')}</div>
+  <div class="card vcard"><div class="vhead"><h2 style="font-size:24px;margin:0">${t.name}</h2><p class="muted">${t.d}</p></div>
+  <div class="vgrid"><div class="vin">${t.inp.map(([k,l,mn,mx,sp,,f])=>`<label class="sl"><div><span>${l}</span><output id="o-${k}">${FMT[f](v[k])}</output></div><input type="range" data-vk="${k}" data-f="${f}" min="${mn}" max="${mx}" step="${sp}" value="${v[k]}"></label>`).join('')}<button class="lnk" style="justify-self:start" data-vreset>Сбросить значения</button></div>
+  <div><div class="vstats" id="vst"></div><div id="vfig"></div><p class="vnote" id="vnote"></p></div></div>
+  <div class="vterms">Термины:${t.terms.map(id=>{const x=all().find(z=>z.id===id);return x?`<button class="chip" data-term="${esc(x.term)}">${esc(x.term)}</button>`:''}).join('')}</div></div></div>`;
+}
+function drawVis(){
+  const fig=$('#vfig');if(!fig)return;const t=tool(),r=t.calc(vals(t));
+  $('#vst').innerHTML=r.st.map(([l,v,c])=>`<div class="vs ${c||''}"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('#vnote').textContent=r.note;
+  fig.className=r.html||'vfig';
+  fig.innerHTML=r.html?r.draw():r.draw(fig.clientWidth||600,fig.clientHeight||320);
+  lastW=fig.clientWidth;
+}
+new ResizeObserver(()=>{const f=$('#vfig');if(ui.view==='vis'&&f&&f.clientWidth!==lastW)drawVis()}).observe($('#main'));
+const visTerms=new Map();VIS.forEach(t=>t.terms.forEach(id=>{if(!visTerms.has(id))visTerms.set(id,t.id)}));
+
+/* ===== Кейсы (компании и цифры вымышленные) ===== */
+const CASES=[
+{id:'cafe',name:'Кофейня «Зерно»',ind:'Малый бизнес',lvl:'Лёгкий',topics:'P&L, маржа, безубыточность',
+ intro:'Кофейня у бизнес-центра работает третий год. Владелица Аня хочет понять, сколько она на самом деле зарабатывает и стоит ли поднимать цены. Перед тобой её цифры за октябрь.',
+ tables:[{cap:'Октябрь',rows:[['Продано чашек','6 000'],['Средний чек','300 ₽'],['Выручка','1 800 000 ₽'],['Зерно, молоко, стаканы (на все чашки)','540 000 ₽'],['Аренда','250 000 ₽'],['Зарплаты','600 000 ₽'],['Маркетинг','60 000 ₽'],['Коммунальные и прочее','50 000 ₽']]}],
+ qs:[
+ {q:'Какая валовая прибыль кофейни за октябрь?',o:['1 260 000 ₽','840 000 ₽','300 000 ₽','1 800 000 ₽'],t:'fin:Валовая прибыль',ex:'Валовая прибыль = выручка − себестоимость: 1 800 000 − 540 000 = 1 260 000 ₽. Аренда и зарплаты сюда не входят — это операционные расходы.'},
+ {q:'Какая у кофейни валовая маржа?',o:['70%','30%','17%','233%'],t:'fin:Маржа',ex:'1 260 000 ÷ 1 800 000 = 70%. Для кофейни это нормально: напиток стоит дёшево, основные деньги уходят на аренду и людей.'},
+ {q:'Сколько кофейня заработала за месяц до налогов?',o:['300 000 ₽','1 260 000 ₽','840 000 ₽','−240 000 ₽'],t:'fin:Операционная прибыль',ex:'Постоянные расходы: 250 000 + 600 000 + 60 000 + 50 000 = 960 000 ₽. Прибыль: 1 260 000 − 960 000 = 300 000 ₽ — это всего ≈17% от выручки.'},
+ {q:'Какие расходы здесь постоянные?',o:['Аренда, зарплаты, маркетинг и коммунальные','Зерно, молоко и стаканы','Все расходы кофейни','Только аренда'],t:'fin:Постоянные расходы',ex:'Постоянные расходы не зависят от числа проданных чашек. Зерно, молоко и стаканы растут вместе с продажами — это переменные расходы.'},
+ {q:'Сколько чашек в месяц нужно продавать, чтобы выйти в ноль?',o:['≈ 4 572','3 200','10 667','6 000'],t:'fin:Точка безубыточности',ex:'Переменные расходы на чашку: 540 000 ÷ 6 000 = 90 ₽. С каждой чашки остаётся 300 − 90 = 210 ₽. Точка безубыточности: 960 000 ÷ 210 ≈ 4 572 чашки.'},
+ {q:'Аня поднимает цену на 10% (до 330 ₽) и ожидает потерять 5% гостей — останется 5 700 чашек. Что будет с прибылью?',o:['Вырастет до 408 000 ₽','Упадёт до 285 000 ₽','Вырастет до 480 000 ₽','Не изменится'],t:'fin:Переменные расходы',ex:'Выручка: 5 700 × 330 = 1 881 000 ₽. Переменные: 5 700 × 90 = 513 000 ₽. Прибыль: 1 881 000 − 513 000 − 960 000 = 408 000 ₽. Даже с потерей гостей повышение выгодно: каждая чашка стала приносить на 30 ₽ больше.'}],
+ outro:'Главное: у кофейни хорошая валовая маржа, но большие постоянные расходы съедают почти всё. Поэтому даже небольшое повышение цены сильно влияет на итоговую прибыль.'},
+{id:'saas',name:'Сервис «ТаскФлоу»',ind:'SaaS',lvl:'Средний',topics:'MRR, ARR, отток, NRR, LTV/CAC',
+ intro:'«ТаскФлоу» — онлайн-планировщик задач для небольших команд, работает по подписке. Основатель готовится к встрече с инвестором и просит тебя посчитать ключевые метрики за октябрь.',
+ tables:[{cap:'Октябрь',rows:[['Клиентов на 1 октября','800'],['Средний платёж клиента (ARPU)','2 500 ₽/мес'],['MRR на 1 октября','2 000 000 ₽'],['Новые клиенты','120 → +300 000 ₽ MRR'],['Переходы на тарифы дороже','+80 000 ₽ MRR'],['Ушедшие клиенты','40 → −100 000 ₽ MRR'],['Маркетинг и продажи за месяц','1 800 000 ₽'],['Валовая маржа сервиса','80%']]}],
+ qs:[
+ {q:'Какой MRR у сервиса на конец октября?',o:['2 280 000 ₽','2 380 000 ₽','2 200 000 ₽','2 300 000 ₽'],t:'saas:MRR',ex:'2 000 000 + 300 000 (новые) + 80 000 (расширение) − 100 000 (отток) = 2 280 000 ₽.'},
+ {q:'Какой ARR назовёт основатель инвестору?',o:['27 360 000 ₽','24 000 000 ₽','22 800 000 ₽','30 000 000 ₽'],t:'saas:ARR',ex:'ARR считают по текущему MRR: 2 280 000 × 12 = 27 360 000 ₽.'},
+ {q:'Какой отток клиентов за месяц?',o:['5%','4,3%','15%','0,5%'],t:'unit:Churn Rate',ex:'Ушли 40 из 800 клиентов на начало месяца: 40 ÷ 800 = 5%. Новых клиентов в расчёт не берут.'},
+ {q:'Какой NRR за месяц?',o:['99%','114%','104%','95%'],t:'saas:NRR',ex:'NRR учитывает только старых клиентов: (2 000 000 + 80 000 − 100 000) ÷ 2 000 000 = 99%. Новые клиенты сюда не входят — иначе получился бы обманчивый 114%.'},
+ {q:'Чему равен LTV клиента с учётом маржи?',o:['40 000 ₽','50 000 ₽','30 000 ₽','2 000 ₽'],t:'unit:LTV',ex:'Маржа с клиента в месяц: 2 500 × 80% = 2 000 ₽. Средний срок жизни при оттоке 5% — 20 месяцев. LTV = 2 000 ÷ 5% = 40 000 ₽.'},
+ {q:'CAC = 1 800 000 ÷ 120 = 15 000 ₽. Какой вывод о юнит-экономике?',o:['LTV/CAC ≈ 2,7 — близко к норме, но стоит снизить CAC или отток','Отлично: можно смело удвоить бюджет на рекламу','Сервис теряет деньги на каждом клиенте','Для SaaS соотношение LTV/CAC неважно'],t:'unit:LTV/CAC',ex:'40 000 ÷ 15 000 ≈ 2,7 при ориентире от 3. Привлечение окупается примерно за 7,5 месяца (15 000 ÷ 2 000). Рычаги: снизить отток или стоимость привлечения.'}],
+ outro:'Сервис растёт за счёт новых клиентов, но NRR ниже 100%: старые клиенты в сумме приносят чуть меньше, чем месяц назад. Работа с оттоком сейчас даст больше, чем ещё больше рекламы.'},
+{id:'shop',name:'Интернет-магазин «ЭкоДом»',ind:'E-commerce',lvl:'Средний',topics:'CTR, конверсия, CPA, ROMI',
+ intro:'Магазин товаров для дома запускает рекламу в трёх каналах. Маркетолог Олег собрал итоги месяца и должен решить, куда направить бюджет дальше. Валовая маржа магазина — 40% от выручки.',
+ tables:[{cap:'Реклама за ноябрь',head:['Канал','Бюджет','Показы','Клики','Заказы','Выручка'],rows:[['Контекст','150 000 ₽','300 000','6 000','180','630 000 ₽'],['Таргет в соцсетях','100 000 ₽','1 000 000','10 000','100','300 000 ₽'],['Блогеры','80 000 ₽','400 000','4 000','160','640 000 ₽']]}],
+ qs:[
+ {q:'Какой CTR у таргета в соцсетях?',o:['1%','10%','2%','0,1%'],t:'mkt:CTR',ex:'10 000 кликов ÷ 1 000 000 показов = 1%.'},
+ {q:'У какого канала самая высокая конверсия из клика в заказ?',o:['Блогеры — 4%','Контекст — 3%','Таргет — у него больше всего кликов','У всех одинаковая'],t:'mkt:CR',ex:'Контекст: 180 ÷ 6 000 = 3%. Таргет: 100 ÷ 10 000 = 1%. Блогеры: 160 ÷ 4 000 = 4%. Много кликов ещё не значит много покупок.'},
+ {q:'Какой CPA у контекстной рекламы?',o:['≈ 833 ₽','25 ₽','500 ₽','1 000 ₽'],t:'mkt:CPA',ex:'150 000 ÷ 180 заказов ≈ 833 ₽. 25 ₽ — это CPC (цена клика), 500 ₽ — CPA блогеров, 1 000 ₽ — CPA таргета.'},
+ {q:'Какой ROMI у таргета, если считать по валовой прибыли?',o:['20%','200%','120%','−60%'],t:'mkt:ROMI',ex:'Валовая прибыль: 300 000 × 40% = 120 000 ₽. ROMI = (120 000 − 100 000) ÷ 100 000 = 20%. По выручке вышло бы 200% — красиво, но неверно: товар тоже стоит денег.'},
+ {q:'Куда в первую очередь стоит добавить бюджет?',o:['В блогеров','В контекст','В таргет','Поровну во все каналы'],t:'mkt:ROMI',ex:'ROMI по валовой прибыли: блогеры (256 000 − 80 000) ÷ 80 000 = 220%, контекст 68%, таргет 20%. Блогеры окупаются лучше всех — но стоит проверить, хватит ли подходящих блогеров при росте бюджета.'},
+ {q:'Какой средний чек по всем каналам вместе?',o:['≈ 3 568 ₽','3 500 ₽','4 000 ₽','3 000 ₽'],t:'fin:Средний чек',ex:'Вся выручка ÷ все заказы: 1 570 000 ÷ 440 ≈ 3 568 ₽. Нельзя просто усреднять средние чеки каналов (3 500, 3 000 и 4 000) — у каналов разное число заказов.'}],
+ outro:'Самый «громкий» канал по кликам оказался самым слабым по деньгам. Сравнивать каналы нужно по CPA и ROMI, считанному от прибыли, а не по охвату и кликам.'},
+{id:'drone',name:'Стартап «ДронДоставка»',ind:'Стартап',lvl:'Средний',topics:'Burn rate, runway, раунд, доля',
+ intro:'Стартап доставляет покупки дронами в коттеджные посёлки. Сервис растёт, но пока тратит больше, чем зарабатывает. Венчурный фонд предлагает инвестиции, и основатели хотят понять, что это для них значит.',
+ tables:[{cap:'Финансы на 1 января',rows:[['Деньги на счету','36 000 000 ₽'],['Расходы в месяц','4 500 000 ₽'],['Выручка в месяц','1 500 000 ₽'],['Доля основателей','100%']]},{cap:'Предложение фонда',rows:[['Инвестиции','30 000 000 ₽'],['Оценка pre-money','120 000 000 ₽']]}],
+ qs:[
+ {q:'Какой у стартапа чистый burn rate?',o:['3 000 000 ₽ в месяц','4 500 000 ₽ в месяц','1 500 000 ₽ в месяц','6 000 000 ₽ в месяц'],t:'start:Burn Rate',ex:'Чистый burn rate = расходы − выручка: 4 500 000 − 1 500 000 = 3 000 000 ₽ в месяц.'},
+ {q:'На сколько месяцев хватит денег без инвестиций?',o:['12 месяцев','8 месяцев','24 месяца','6 месяцев'],t:'start:Runway',ex:'36 000 000 ÷ 3 000 000 = 12 месяцев. 8 месяцев получится, если забыть про выручку и делить на все расходы.'},
+ {q:'Когда основателям стоит начинать поднимать раунд?',o:['Уже сейчас: поиск и сделка занимают 6 месяцев и больше','Когда денег останется на 1–2 месяца','Только после выхода в плюс','Через год, когда деньги закончатся'],t:'start:Runway',ex:'Раунд обычно занимает от 6 месяцев. При runway в 12 месяцев начинать нужно сразу — иначе придётся соглашаться на любые условия.'},
+ {q:'Какой будет оценка post-money после сделки?',o:['150 млн ₽','120 млн ₽','90 млн ₽','30 млн ₽'],t:'start:Pre-money / Post-money',ex:'Post-money = pre-money + инвестиции: 120 + 30 = 150 млн ₽.'},
+ {q:'Какую долю получит фонд?',o:['20%','25%','30%','80%'],t:'start:Доля',ex:'Доля = инвестиции ÷ post-money: 30 ÷ 150 = 20%. 25% получится, если по ошибке делить на pre-money.'},
+ {q:'Сколько будет стоить доля основателей после сделки и на сколько хватит денег?',o:['120 млн ₽ и ≈ 22 месяца','150 млн ₽ и 12 месяцев','96 млн ₽ и ≈ 22 месяца','120 млн ₽ и 10 месяцев'],t:'start:Размытие',ex:'Основатели размылись до 80%, но 80% × 150 = 120 млн ₽ — ровно оценка pre-money. Денег станет 66 млн ₽: при burn 3 млн это ≈ 22 месяца runway.'}],
+ outro:'Размытие — не потеря денег: доля стала меньше, но стоит столько же, а у компании почти вдвое больше времени, чтобы выйти в плюс.'},
+{id:'market',name:'Маркетплейс «РукиМастера»',ind:'Маркетплейс',lvl:'Сложный',topics:'GMV, take rate, DAU/MAU, CAC',
+ intro:'Площадка, где мастера продают изделия ручной работы. Основатель готовит питч для инвесторов и хочет показать впечатляющие цифры. Твоя задача — проверить, что он считает всё честно.',
+ tables:[{cap:'Ноябрь',rows:[['Оборот сделок на площадке (GMV)','50 000 000 ₽'],['Комиссия площадки','12% от сделки'],['Продавцов','4 000'],['Покупателей за месяц (MAU)','200 000'],['Покупателей в среднем за день (DAU)','30 000'],['Расходы площадки','7 000 000 ₽'],['— из них маркетинг','3 000 000 ₽'],['Новых покупателей за месяц','15 000']]}],
+ qs:[
+ {q:'Какая выручка у самой площадки?',o:['6 000 000 ₽','50 000 000 ₽','44 000 000 ₽','12 000 000 ₽'],t:'strat:Take Rate',ex:'Площадка зарабатывает только комиссию: 50 000 000 × 12% = 6 000 000 ₽. Остальное — деньги продавцов.'},
+ {q:'В питче написано: «Выручка — 50 млн ₽ в месяц». Что не так?',o:['Это GMV, а не выручка: выручка площадки — 6 млн ₽','Всё верно','Из выручки нужно вычесть расходы, получится −1 млн ₽','Это годовая выручка, а не месячная'],t:'strat:GMV',ex:'GMV — сумма всех сделок на площадке. Выдавать его за выручку — частая и опасная ошибка: опытный инвестор заметит это сразу.'},
+ {q:'Какая «липкость» (DAU/MAU) у площадки?',o:['15%','6,7%','85%','1,5%'],t:'unit:Stickiness',ex:'30 000 ÷ 200 000 = 15%: средний покупатель заходит примерно 4–5 дней в месяц. Для магазина это неплохо — люди не покупают каждый день.'},
+ {q:'Какой операционный результат площадки за месяц?',o:['Убыток 1 000 000 ₽','Прибыль 43 000 000 ₽','Прибыль 6 000 000 ₽','Убыток 7 000 000 ₽'],t:'fin:Операционная прибыль',ex:'Выручка 6 000 000 − расходы 7 000 000 = −1 000 000 ₽. Прибыль 43 млн получилась бы, если по ошибке вычитать расходы из GMV.'},
+ {q:'Сколько стоит привлечение одного нового покупателя?',o:['200 ₽','15 ₽','750 ₽','≈ 467 ₽'],t:'unit:CAC',ex:'CAC = маркетинг ÷ новые покупатели: 3 000 000 ÷ 15 000 = 200 ₽. Делить на всех покупателей или на продавцов неверно.'},
+ {q:'Почему маркетплейсу важно привлекать и продавцов, и покупателей?',o:['Сетевой эффект: больше продавцов — больше выбора — больше покупателей, и наоборот','Так растёт комиссия площадки','Продавцы платят за привлечение покупателей','Так снижается GMV'],t:'strat:Сетевой эффект',ex:'Каждая сторона делает площадку ценнее для другой. Когда маховик раскрутился, конкурентам очень сложно переманить и продавцов, и покупателей сразу.'}],
+ outro:'GMV — красивая цифра, но живёт площадка на комиссию. При выручке 6 млн ₽ и расходах 7 млн ₽ компания пока в убытке, зато CAC низкий и есть сетевой эффект.'}];
+let cs={id:null,i:0,ord:[],pick:[]};
+const caseRes=id=>st.cases?.[id];
+function casesList(){
+  const done=CASES.filter(c=>caseRes(c.id)).length;
+  return `<div class="view"><div class="top"><div><h1>Кейсы</h1><p class="muted">Разбери бизнес по его цифрам: читаешь историю компании, смотришь данные и отвечаешь на вопросы. Пройдено ${done} из ${CASES.length}.</p></div></div>
+  <div class="clist">${CASES.map(c=>{const r=caseRes(c.id);return `<button class="ccard" data-case="${c.id}"><div class="cmeta"><span>${c.ind}</span><span>${c.lvl}</span></div><h2>${c.name}</h2><p>${c.intro.split('. ')[0]}.</p><div class="ctop muted">${c.topics}</div><div class="cres">${r?`<b>${r.best} из ${c.qs.length}</b><span class="muted">лучший результат</span>`:'<span class="muted">Не пройден</span>'}<span class="go2">${r?'Пройти ещё раз':'Начать'}</span></div></button>`}).join('')}</div>
+  <p class="muted" style="font-size:13px;margin-top:18px">Компании и цифры вымышленные, но устроены как у настоящего бизнеса.</p></div>`;
+}
+function caseTables(c){return c.tables.map(t=>`<div class="dt"><div class="qk">${t.cap}</div>${t.head?t.rows.map(r=>`<div class="chan"><b>${r[0]}</b><div class="cg">${r.slice(1).map((x,j)=>`<div><span>${t.head[j+1]}</span><strong>${x}</strong></div>`).join('')}</div></div>`).join(''):`<table><tbody>${t.rows.map(([k,v])=>`<tr><td>${k}</td><td class="n">${v}</td></tr>`).join('')}</tbody></table>`}</div>`).join('')}
+function caseView(){
+  const c=CASES.find(x=>x.id===cs.id);
+  const n=c.qs.length,ok=cs.pick.filter((p,i)=>p!=null&&cs.ord[i][p]===0).length,fin=cs.i>=n;
+  let right;
+  if(fin){right=`<div class="qcard"><div class="qk">Кейс разобран</div><div class="score"><b>${ok}</b><span class="muted">из ${n} верно</span></div><div class="qbar" style="margin-top:16px"><i style="width:${ok/n*100}%"></i></div><h2 style="font-size:18px;margin-top:22px">Вывод</h2><p class="qd" style="font-size:16px">${c.outro}</p><div class="row2"><button class="btn" data-caseback>К списку кейсов</button><button class="btn pri" data-case="${c.id}">Пройти ещё раз</button></div></div>`}
+  else{const q=c.qs[cs.i],o=cs.ord[cs.i],p=cs.pick[cs.i],dn=p!=null,good=dn&&o[p]===0,t=byId(q.t);
+    right=`<div class="qcard" ${cs.anim?'':'style="animation:none"'}><div class="qk">Вопрос ${cs.i+1} из ${n} · ${esc(t.term)}</div><div class="qd" style="font-weight:600">${q.q}</div>
+    <div class="opts">${o.map((oi,k)=>`<button class="opt${dn&&oi===0?' ok':''}${dn&&p===k&&oi!==0?' no':''}" data-copt="${k}"${dn?' disabled':''}><kbd>${k+1}</kbd><span>${q.o[oi]}</span></button>`).join('')}</div>
+    ${dn?`<div class="fb ${good?'ok':'no'}"><div><b>${good?'Верно!':'Не совсем'}</b><p>${q.ex}</p></div><button class="btn pri" data-cnext>${cs.i<n-1?'Дальше':'Итоги'}</button></div>`:''}</div>`}
+  cs.anim=false;
+  return `<div class="view" style="animation:none"><div class="qhead"><button class="lnk" data-caseback>Все кейсы</button><div class="qbar"><i style="width:${Math.min(cs.i,n)/n*100}%"></i></div><span class="qn">${fin?'Готово':`${cs.i+1} из ${n}`}</span></div>
+  <div class="cwrap"><aside class="cdata card"><div class="cmeta"><span>${c.ind}</span><span>${c.lvl}</span></div><h1 style="font-size:clamp(24px,3vw,32px);margin:8px 0 12px">${c.name}</h1><p style="margin:0 0 18px">${c.intro}</p>${caseTables(c)}</aside><div>${right}</div></div></div>`;
+}
+function startCase(id){const c=CASES.find(x=>x.id===id);cs={id,i:0,ord:c.qs.map(q=>shuf(q.o.map((_,k)=>k))),pick:c.qs.map(()=>null),anim:true};renderCases()}
+function caseAnswer(k){
+  const c=CASES.find(x=>x.id===cs.id),q=c.qs[cs.i];if(!q||cs.pick[cs.i]!=null)return;
+  cs.pick[cs.i]=k;apply(q.t,cs.ord[cs.i][k]===0,'case');renderCases();
+}
+function caseNext(){
+  const c=CASES.find(x=>x.id===cs.id);cs.i++;cs.anim=true;
+  if(cs.i>=c.qs.length){const ok=cs.pick.filter((p,i)=>cs.ord[i][p]===0).length;st.cases=st.cases||{};const prev=st.cases[c.id]?.best||0;st.cases[c.id]={best:Math.max(prev,ok),last:ok,t:today()};dirty=true;save()}
+  renderCases();window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderCases(){const m=$('#main');m.innerHTML=cs.id?caseView():casesList();m.dataset.v='cases';const nb=m.querySelector('[data-cnext]');if(nb)nb.focus()}
+
+function render(){
+  const v=ui.view;
+  document.querySelectorAll('.nav').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  const main=$('#main'),keepView=main.dataset.v===v;
+  if(v==='train'){if(!keepView)renderTrain(true);return}
+  if(v==='cases'){if(!keepView)renderCases();return}
+  if(v==='vis'){if(!keepView){main.innerHTML=visView();main.dataset.v=v;drawVis()}return}
+  if(v==='dict'){
+    if(!keepView){main.innerHTML=dict()}else{const sc=main.querySelector('.chips'),sg=main.querySelector('.tools .seg');const tmp=document.createElement('div');tmp.innerHTML=dict();sc.replaceWith(tmp.querySelector('.chips'));sg.replaceWith(tmp.querySelector('.tools .seg'))}
+    list();
+  }else{main.innerHTML=home();if(keepView)main.firstElementChild.style.animation='none'}
+  main.dataset.v=v;ui.pop=null;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    main.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');
+    main.querySelectorAll('[data-off]').forEach(e=>e.style.strokeDashoffset=e.dataset.off);
+  }));
+}
+function route(){const h=location.hash.slice(1);ui.view=['dict','train','vis','cases'].includes(h)?h:'home';if(ui.view==='cases'&&cs.id&&cs.i>=(CASES.find(x=>x.id===cs.id)?.qs.length||0))cs.id=null;if(ui.view==='train'&&tr.phase==='done')tr.phase='start';$('#main').dataset.v='';render();window.scrollTo(0,0)}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-close]');if(!b)return;const d=b.dataset;
+  if(d.go){if(location.hash.slice(1)===d.go)route();else location.hash=d.go;return}
+  if(d.tr){if(!b.disabled)trClick(b);return}
+  if('export' in d){const data={app:'bizdict',v:1,exported:new Date().toISOString(),state:st,custom,vis:vv};const bl=new Blob([JSON.stringify(data)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='bizdict-progress-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);const m=$('#bkmsg');if(m)m.textContent='Файл сохранён: '+a.download;return}
+  if(d.case){startCase(d.case);window.scrollTo(0,0);return}
+  if('caseback' in d){cs.id=null;renderCases();return}
+  if(d.copt!==undefined){caseAnswer(+d.copt);return}
+  if('cnext' in d){caseNext();return}
+  if(d.vis){ui.vis=d.vis;$('#main').dataset.v='';render();return}
+  if('vreset' in d){delete vv[tool().id];ls.set('vis',vv);$('#main').dataset.v='';render();return}
+  if(d.term){ui.q=d.term;ui.sec='all';ui.flt=-1;location.hash='dict';return}
+  if(d.visopen){ui.vis=d.visopen;location.hash='vis';return}
+  if(d.set){setS(d.set,+d.v);return}
+  if(d.topic){ui.sec=d.topic;ui.flt=-1;ui.q='';location.hash='dict';return}
+  if(d.sec){ui.sec=d.sec;render();return}
+  if(d.flt!==undefined){ui.flt=+d.flt;render();return}
+  if('add' in d){ui.edit={term:'',en:'',def:'',f:'',sec:ui.sec!=='all'?ui.sec:'my'};modal();return}
+  if(d.edit){ui.edit={...custom.find(c=>c.id===d.edit)};modal();return}
+  if(d.del){if(ui.del===d.del)delTerm(d.del);else{ui.del=d.del;list()}return}
+  if('close' in d&&(e.target===b)){ui.edit=null;modal()}
+});
+let visT=null;
+document.addEventListener('change',e=>{
+  if(e.target.id!=='imp'||!e.target.files[0])return;const f=e.target.files[0],rd=new FileReader();
+  rd.onload=()=>{const m=$('#bkmsg');try{const d=JSON.parse(rd.result);if(d.app!=='bizdict'||!d.state||typeof d.state.status!=='object')throw 0;
+    st={status:d.state.status||{},days:d.state.days||{},cases:d.state.cases||{}};custom=Array.isArray(d.custom)?d.custom.filter(c=>c&&c.id&&c.term&&c.def):[];vv=d.vis&&typeof d.vis==='object'?d.vis:{};
+    ls.set('state',st);ls.set('custom',custom);ls.set('vis',vv);$('#main').dataset.v='';render();const m2=$('#bkmsg');if(m2)m2.textContent='Прогресс загружен из файла';}
+  catch(err){if(m)m.textContent='Не получилось прочитать файл — это точно резервная копия словаря?'}};
+  rd.readAsText(f);e.target.value='';
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){ui.q=e.target.value;list();return}
+  const k=e.target.dataset.vk;if(k){const t=tool();vv[t.id]={...(vv[t.id]||{}),[k]:+e.target.value};$('#o-'+k).textContent=FMT[e.target.dataset.f](+e.target.value);drawVis();clearTimeout(visT);visT=setTimeout(()=>ls.set('vis',vv),400)}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='tf'){e.preventDefault();saveTerm(e.target)}else if('typef' in e.target.dataset){e.preventDefault();checkType()}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&ui.edit){ui.edit=null;modal();return}
+  if(ui.view==='cases'&&cs.id&&!ui.edit){if(/^[1-4]$/.test(e.key))caseAnswer(+e.key-1);return}
+  if(ui.view!=='train'||tr.phase!=='q'||ui.edit)return;
+  const q=tr.qs[tr.i],inInput=e.target.tagName==='INPUT';
+  const doneAll=q.type==='match'?q.done.length===q.ids.length:q.done;
+  if(e.key==='Enter'&&doneAll&&!e.target.closest('button')){e.preventDefault();nextQ();return}
+  if(inInput)return;
+  if(q.type==='mc'&&!q.done&&/^[1-4]$/.test(e.key)){q.pick=+e.key-1;grade(q,q.opts[q.pick].ok);renderTrain()}
+  if(q.type==='card'&&(e.key===' '||e.key==='Enter')&&!q.flip){e.preventDefault();q.flip=true;renderTrain()}
+});
+window.addEventListener('hashchange',route);
+route();
+
+syncMsg('Прогресс хранится на этом устройстве');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
